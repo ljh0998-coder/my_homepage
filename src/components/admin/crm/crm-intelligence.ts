@@ -474,7 +474,7 @@ export const AUTOMATION_RECIPES: AutomationRecipeDef[] = [
     recommendedChannel: 'kakao',
     couponCode: 'WELCOME3000',
     sampleMessage:
-      BUILTIN_CRM_COPY_VAULT?.automationSamples?.welcome_3d || LOCKED_AUTOMATION_SAMPLE,
+      getBuiltinCrmCopyVault()?.automationSamples?.welcome_3d || LOCKED_AUTOMATION_SAMPLE,
   },
   {
     id: 'replenish_due',
@@ -488,7 +488,7 @@ export const AUTOMATION_RECIPES: AutomationRecipeDef[] = [
     recommendedChannel: 'kakao',
     couponCode: 'SECRET3000',
     sampleMessage:
-      BUILTIN_CRM_COPY_VAULT?.automationSamples?.replenish_due || LOCKED_AUTOMATION_SAMPLE,
+      getBuiltinCrmCopyVault()?.automationSamples?.replenish_due || LOCKED_AUTOMATION_SAMPLE,
   },
   {
     id: 'birthday_month',
@@ -502,7 +502,7 @@ export const AUTOMATION_RECIPES: AutomationRecipeDef[] = [
     recommendedChannel: 'kakao',
     couponCode: 'BIRTHDAY5000',
     sampleMessage:
-      BUILTIN_CRM_COPY_VAULT?.automationSamples?.birthday_month || LOCKED_AUTOMATION_SAMPLE,
+      getBuiltinCrmCopyVault()?.automationSamples?.birthday_month || LOCKED_AUTOMATION_SAMPLE,
   },
   {
     id: 'winback_60d',
@@ -516,7 +516,7 @@ export const AUTOMATION_RECIPES: AutomationRecipeDef[] = [
     recommendedChannel: 'sms',
     couponCode: 'WINBACK5000',
     sampleMessage:
-      BUILTIN_CRM_COPY_VAULT?.automationSamples?.winback_60d || LOCKED_AUTOMATION_SAMPLE,
+      getBuiltinCrmCopyVault()?.automationSamples?.winback_60d || LOCKED_AUTOMATION_SAMPLE,
   },
   {
     id: 'review_request_3d',
@@ -530,7 +530,7 @@ export const AUTOMATION_RECIPES: AutomationRecipeDef[] = [
     recommendedChannel: 'kakao',
     couponCode: 'REVIEW2000P',
     sampleMessage:
-      BUILTIN_CRM_COPY_VAULT?.automationSamples?.review_request_3d || LOCKED_AUTOMATION_SAMPLE,
+      getBuiltinCrmCopyVault()?.automationSamples?.review_request_3d || LOCKED_AUTOMATION_SAMPLE,
   },
   {
     id: 'point_expiry_fomo',
@@ -544,7 +544,7 @@ export const AUTOMATION_RECIPES: AutomationRecipeDef[] = [
     recommendedChannel: 'sms',
     couponCode: 'POINTBONUS',
     sampleMessage:
-      BUILTIN_CRM_COPY_VAULT?.automationSamples?.point_expiry_fomo || LOCKED_AUTOMATION_SAMPLE,
+      getBuiltinCrmCopyVault()?.automationSamples?.point_expiry_fomo || LOCKED_AUTOMATION_SAMPLE,
   },
 ];
 
