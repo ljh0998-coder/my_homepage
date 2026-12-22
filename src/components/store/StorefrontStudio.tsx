@@ -31,8 +31,16 @@ import {
   Store,
   ExternalLink,
   BadgeCheck,
+  Globe,
 } from 'lucide-react';
 import { StoreConfig, ProductItem, StoreLayoutStyle, CustomerProfile } from '@/types/store';
+import {
+  StoreLocale,
+  STORE_LOCALE_STORAGE_KEY,
+  formatStorePrice,
+  getStoreUiText,
+  localizeStoreConfig,
+} from '@/lib/store-i18n';
 import StorePopupModal from '@/components/store/StorePopupModal';
 import PhotoReviewSection from '@/components/store/PhotoReviewSection';
 import StoreBoardSection from '@/components/store/StoreBoardSection';
@@ -64,8 +72,29 @@ export default function StorefrontStudio({
   studioDrawerOpen = false,
   onToggleStudioDrawer,
 }: StorefrontStudioProps) {
-  const config = configOverride ?? initialConfig;
+  const [locale, setLocale] = useState<StoreLocale>('ko');
+  const rawConfig = configOverride ?? initialConfig;
+  const config = useMemo(() => localizeStoreConfig(rawConfig, locale), [rawConfig, locale]);
+  const ui = useMemo(() => getStoreUiText(locale), [locale]);
   const drawerOpen = Boolean(onToggleStudioDrawer && studioDrawerOpen);
+
+  useEffect(() => {
+    try {
+      const savedLocale = localStorage.getItem(STORE_LOCALE_STORAGE_KEY);
+      if (savedLocale === 'en' || savedLocale === 'ko') {
+        setLocale(savedLocale);
+      }
+    } catch {}
+  }, []);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORE_LOCALE_STORAGE_KEY, locale);
+    } catch {}
+    if (typeof document !== 'undefined') {
+      document.documentElement.lang = locale;
+    }
+  }, [locale]);
   const [selectedProduct, setSelectedProduct] = useState<ProductItem | null>(null);
   const [registerModalOpen, setRegisterModalOpen] = useState<boolean>(false);
   const [myPageModalOpen, setMyPageModalOpen] = useState<boolean>(false);
@@ -109,9 +138,38 @@ export default function StorefrontStudio({
       });
     } catch {}
     setCustomerSession(null);
-    setCartToast('로그아웃되었습니다.');
+    setCartToast(ui.logoutToast);
     setTimeout(() => setCartToast(null), 2500);
   };
+
+  const renderLanguageSwitcher = () => (
+    <div
+      className="inline-flex shrink-0 items-center gap-0.5 rounded-full border border-slate-200 bg-white p-0.5 shadow-2xs"
+      role="group"
+      aria-label="Language switcher"
+    >
+      <Globe className="ml-1.5 mr-0.5 h-3.5 w-3.5 shrink-0 text-slate-400" />
+      {(['ko', 'en'] as StoreLocale[]).map((code) => {
+        const active = locale === code;
+        return (
+          <button
+            key={code}
+            type="button"
+            onClick={() => setLocale(code)}
+            className={`rounded-full px-2 py-1 text-[11px] font-bold leading-none transition ${
+              active
+                ? 'text-white shadow-2xs'
+                : 'text-slate-500 hover:bg-slate-100 hover:text-slate-900'
+            }`}
+            style={active ? { backgroundColor: primary } : undefined}
+            aria-pressed={active}
+          >
+            {code === 'ko' ? 'KR' : 'EN'}
+          </button>
+        );
+      })}
+    </div>
+  );
 
   const renderAuthHeaderButtons = (
     variant: 'minimal' | 'beauty' | 'classic' | 'editorial' | 'showroom'
@@ -141,7 +199,8 @@ export default function StorefrontStudio({
           >
             <UserCheck className="h-3.5 w-3.5 shrink-0 text-blue-600" />
             <span>
-              {customerSession.name}님 ({Number(customerSession.points || 0).toLocaleString()}P)
+              {customerSession.name}
+              {ui.memberGreetingSuffix} ({Number(customerSession.points || 0).toLocaleString()}P)
             </span>
           </button>
           <button
@@ -152,16 +211,16 @@ export default function StorefrontStudio({
             }}
             className={`hidden whitespace-nowrap px-2.5 py-1.5 text-xs font-medium sm:inline-block ${shapeCls} ${outlineCls}`}
           >
-            정보수정
+            {ui.editProfile}
           </button>
           <button
             type="button"
             onClick={handleCustomerLogout}
             className={`hidden items-center gap-1 whitespace-nowrap px-2.5 py-1.5 text-xs font-medium text-slate-500 hover:text-rose-600 sm:inline-flex ${shapeCls} ${outlineCls}`}
-            title="로그아웃"
+            title={ui.logout}
           >
             <LogOut className="h-3 w-3 shrink-0" />
-            <span>로그아웃</span>
+            <span>{ui.logout}</span>
           </button>
         </>
       );
@@ -174,21 +233,21 @@ export default function StorefrontStudio({
           onClick={openCustomerLoginOrMyPage}
           className={`inline-flex shrink-0 items-center whitespace-nowrap px-3 py-1.5 text-xs font-semibold ${shapeCls} ${outlineCls}`}
         >
-          로그인
+          {ui.login}
         </button>
         <button
           type="button"
           onClick={openCustomerBenefitsOrRegister}
           className={`inline-flex shrink-0 items-center whitespace-nowrap px-3 py-1.5 text-xs font-bold shadow-2xs ${shapeCls} ${solidCls}`}
         >
-          회원가입
+          {ui.signup}
         </button>
       </>
     );
   };
 
   // 카테고리 탭 & 정렬 · 검색 · 품절제외 상태
-  const [activeCategoryTag, setActiveCategoryTag] = useState<string>('전체');
+  const [activeCategoryTag, setActiveCategoryTag] = useState<string>('ALL');
   const [sortBy, setSortBy] = useState<'recommended' | 'priceAsc' | 'discountDesc'>('recommended');
   const [productSearchQuery, setProductSearchQuery] = useState('');
   const [onlyInStock, setOnlyInStock] = useState(false);
@@ -361,18 +420,18 @@ export default function StorefrontStudio({
           .filter(Boolean)
       )
     );
-    return ['전체', ...unique];
+    return ['ALL', ...unique];
   }, [config.products]);
 
   useEffect(() => {
     if (!categoryTags.includes(activeCategoryTag)) {
-      setActiveCategoryTag('전체');
+      setActiveCategoryTag('ALL');
     }
   }, [categoryTags, activeCategoryTag]);
 
   const filteredProducts = useMemo(() => {
     let list =
-      activeCategoryTag === '전체'
+      activeCategoryTag === 'ALL'
         ? [...config.products]
         : config.products.filter((p) => (p.categoryTag || '').trim() === activeCategoryTag);
 
@@ -421,7 +480,7 @@ export default function StorefrontStudio({
 
   const handleAddToCart = (prod: ProductItem) => {
     if (prod.inStock === false) {
-      setCartToast('현재 일시 품절된 상품입니다.');
+      setCartToast(ui.soldOutToast);
       setTimeout(() => setCartToast(null), 2200);
       return;
     }
@@ -434,7 +493,7 @@ export default function StorefrontStudio({
       }
       return [...prev, { product: prod, quantity: 1 }];
     });
-    setCartToast(`🛒 [${prod.name}] 장바구니에 담겼습니다.`);
+    setCartToast(`${ui.addedToCartPrefix}${prod.name}${ui.addedToCartSuffix}`);
     setTimeout(() => setCartToast(null), 2400);
   };
 
@@ -466,10 +525,10 @@ export default function StorefrontStudio({
 
     const bundleProduct: ProductItem = {
       id: first.id,
-      badge: '장바구니 묶음',
+      badge: ui.cartBundleBadge,
       name: summaryName,
       summary: cart.map((i) => `${i.product.name} × ${i.quantity}`).join(', '),
-      description: '장바구니에 담은 상품 묶음 주문입니다.',
+      description: ui.cartBundleDesc,
       originalPrice: totalCartOriginal,
       price: totalCartAmount,
       imageUrl: first.imageUrl,
@@ -482,7 +541,7 @@ export default function StorefrontStudio({
 
   const handleOpenProductCheckout = (prod: ProductItem, fromCart = false) => {
     if (prod.inStock === false) {
-      setCartToast('현재 일시 품절된 상품입니다.');
+      setCartToast(ui.soldOutToast);
       setTimeout(() => setCartToast(null), 2200);
       return;
     }
@@ -623,7 +682,7 @@ export default function StorefrontStudio({
                 }`}
                 style={active ? { backgroundColor: primary } : undefined}
               >
-                {tag}
+                {tag === 'ALL' ? ui.allCategory : tag}
               </button>
             );
           })}
@@ -636,14 +695,14 @@ export default function StorefrontStudio({
               type="text"
               value={productSearchQuery}
               onChange={(e) => setProductSearchQuery(e.target.value)}
-              placeholder="상품명, 설명, 키워드 검색..."
+              placeholder={ui.searchPlaceholder}
               className="w-44 rounded-xl border border-slate-200 bg-white py-1.5 pl-8 pr-7 text-xs text-slate-700 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none sm:w-52"
             />
             {productSearchQuery && (
               <button
                 type="button"
                 onClick={() => setProductSearchQuery('')}
-                aria-label="검색어 지우기"
+                aria-label={ui.clearSearchLabel}
                 className="absolute right-2 rounded-full p-0.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
               >
                 <X className="h-3 w-3" />
@@ -660,10 +719,10 @@ export default function StorefrontStudio({
                 : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
             }`}
           >
-            품절 제외
+            {ui.onlyInStock}
           </button>
 
-          <span className="text-slate-400">{filteredProducts.length}개 상품</span>
+          <span className="text-slate-400">{filteredProducts.length}{ui.itemCountSuffix}</span>
           <select
             value={sortBy}
             onChange={(e) =>
@@ -671,9 +730,9 @@ export default function StorefrontStudio({
             }
             className="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 focus:outline-none"
           >
-            <option value="recommended">추천순</option>
-            <option value="priceAsc">낮은가격순</option>
-            <option value="discountDesc">할인율순</option>
+            <option value="recommended">{ui.sortRecommended}</option>
+            <option value="priceAsc">{ui.sortPriceAsc}</option>
+            <option value="discountDesc">{ui.sortDiscountDesc}</option>
           </select>
         </div>
       </div>
@@ -681,15 +740,15 @@ export default function StorefrontStudio({
       {config.products.length > 0 && filteredProducts.length === 0 && (
         <div className="mb-8 rounded-3xl border border-slate-200 bg-white/80 p-10 text-center">
           <p className="text-sm font-bold text-slate-800">
-            검색 · 필터 조건에 맞는 상품이 없습니다.
+            {ui.emptyFilterTitle}
           </p>
           <p className="mt-1 text-xs text-slate-500">
-            다른 검색어를 입력하시거나 필터를 초기화해 전체 상품을 둘러보세요.
+            {ui.emptyFilterDesc}
           </p>
           <button
             type="button"
             onClick={() => {
-              setActiveCategoryTag('전체');
+              setActiveCategoryTag('ALL');
               setProductSearchQuery('');
               setOnlyInStock(false);
               setSortBy('recommended');
@@ -697,7 +756,7 @@ export default function StorefrontStudio({
             className="mt-4 rounded-xl px-4 py-2 text-xs font-semibold text-white transition hover:opacity-95"
             style={{ backgroundColor: primary }}
           >
-            전체 상품 다시 보기
+            {ui.resetFilterBtn}
           </button>
         </div>
       )}
@@ -798,6 +857,7 @@ export default function StorefrontStudio({
                 </div>
 
                 <div className="flex shrink-0 items-center gap-1.5 whitespace-nowrap">
+                  {renderLanguageSwitcher()}
                   {renderAuthHeaderButtons('minimal')}
                   <button
                     type="button"
@@ -1125,6 +1185,7 @@ export default function StorefrontStudio({
                     <ShoppingCart className="h-3.5 w-3.5 shrink-0" />
                     <span>{totalCartCount}</span>
                   </button>
+                  {renderLanguageSwitcher()}
                   {renderAuthHeaderButtons('beauty')}
                   {onToggleStudioDrawer && (
                     <>
@@ -1427,6 +1488,7 @@ export default function StorefrontStudio({
                     <ShoppingCart className="h-3.5 w-3.5 shrink-0" />
                     <span>장바구니 ({totalCartCount})</span>
                   </button>
+                  {renderLanguageSwitcher()}
                   {renderAuthHeaderButtons('classic')}
                   {onToggleStudioDrawer && (
                     <>
@@ -1749,6 +1811,7 @@ export default function StorefrontStudio({
                     <ShoppingCart className="h-3.5 w-3.5 shrink-0" />
                     <span>{totalCartCount}</span>
                   </button>
+                  {renderLanguageSwitcher()}
                   {renderAuthHeaderButtons('editorial')}
                   {onToggleStudioDrawer && (
                     <>
@@ -2084,6 +2147,7 @@ export default function StorefrontStudio({
                     <ShoppingCart className="h-3.5 w-3.5 shrink-0" />
                     <span>({totalCartCount})</span>
                   </button>
+                  {renderLanguageSwitcher()}
                   {renderAuthHeaderButtons('showroom')}
                   {onToggleStudioDrawer && (
                     <>
@@ -2149,7 +2213,7 @@ export default function StorefrontStudio({
 
                   {config.brand.philosophy && (
                     <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-amber-300/30 bg-white/5 px-4 py-1.5 text-xs text-amber-100 backdrop-blur-xs">
-                      <span className="font-semibold text-amber-300">사업 철학</span>
+                      <span className="font-semibold text-amber-300">{ui.philosophyLabel}</span>
                       <span className="text-stone-400">|</span>
                       <span>{config.brand.philosophy}</span>
                     </div>
@@ -2162,7 +2226,7 @@ export default function StorefrontStudio({
                         className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 py-3.5 text-xs font-semibold text-white backdrop-blur-xs transition hover:bg-white/20 sm:text-sm"
                       >
                         <Utensils className="h-4 w-4" />
-                        식당 메뉴 보기
+                        {ui.restaurantMenuBtn}
                       </a>
                     )}
                     <a
@@ -2179,7 +2243,7 @@ export default function StorefrontStudio({
                       className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3.5 text-xs font-semibold text-stone-900 shadow-md transition hover:bg-stone-100 sm:text-sm"
                     >
                       <Gift className="h-4 w-4 text-rose-600" />
-                      단골 혜택 알림받기
+                      {ui.memberBenefitsBtn}
                     </button>
                   </div>
                 </div>
@@ -2204,7 +2268,7 @@ export default function StorefrontStudio({
                         {config.brand.slogan}
                       </p>
                       <p className="mt-0.5 text-xs text-stone-300">
-                        {config.brand.name} · 산으로간고등어 반찬가게
+                        {ui.heroCardSub}
                       </p>
                     </div>
                   </div>
@@ -2251,7 +2315,7 @@ export default function StorefrontStudio({
                               className="inline-flex items-center gap-1.5 rounded-full border border-stone-300 bg-white px-4 py-1.5 text-xs font-semibold text-stone-700 transition hover:bg-stone-50"
                             >
                               <Clock className="h-3.5 w-3.5" style={{ color: primary }} />
-                              <span>매장 영업시간·오시는 길 보기</span>
+                              <span>{ui.hoursAndDirectionsBtn}</span>
                               <ArrowRight className="h-3.5 w-3.5" />
                             </a>
                           </div>
@@ -2282,7 +2346,7 @@ export default function StorefrontStudio({
                             className="text-[11px] font-semibold uppercase tracking-widest"
                             style={{ color: primary }}
                           >
-                            SIGNATURE · 매장 식사 대표
+                            {ui.signatureLabel}
                           </span>
                           <h3 className="font-serif-kr mt-2 text-2xl font-bold text-stone-900 sm:text-3xl">
                             {featuredItem.name}
@@ -2292,11 +2356,11 @@ export default function StorefrontStudio({
                           </p>
                           <div className="mt-6 flex items-center justify-between border-t border-stone-200/80 pt-5">
                             <span className="text-2xl font-bold text-stone-900">
-                              {featuredItem.price.toLocaleString()}원
+                              {formatStorePrice(featuredItem.price, locale)}
                             </span>
                             <span className="inline-flex items-center gap-1.5 rounded-full border border-stone-300 bg-white px-3.5 py-1.5 text-xs font-medium text-stone-700">
                               <Utensils className="h-3.5 w-3.5 text-stone-500" />
-                              매장 식사 전용
+                              {ui.dineInOnly}
                             </span>
                           </div>
                         </div>
@@ -2336,10 +2400,10 @@ export default function StorefrontStudio({
                               </p>
                               <div className="mt-5 flex items-center justify-between border-t border-stone-100 pt-4">
                                 <span className="text-xl font-bold text-stone-900">
-                                  {item.price.toLocaleString()}원
+                                  {formatStorePrice(item.price, locale)}
                                 </span>
                                 <span className="rounded-full bg-stone-100 px-3 py-1 text-[11px] font-medium text-stone-600">
-                                  매장 식사 메뉴
+                                  {ui.dineInMenu}
                                 </span>
                               </div>
                             </div>
@@ -2355,10 +2419,10 @@ export default function StorefrontStudio({
                           className="text-xs font-semibold uppercase tracking-wider"
                           style={{ color: primary }}
                         >
-                          식당 옆 반찬가게 · 온라인 주문
+                          {ui.banchanBridgeEyebrow}
                         </p>
                         <p className="font-serif-kr mt-1 text-lg font-bold text-stone-900 sm:text-xl">
-                          식당에서 드신 맛 그대로, 옆 반찬가게에서 집으로
+                          {ui.banchanBridgeTitle}
                         </p>
                       </div>
                       <a
@@ -2366,7 +2430,7 @@ export default function StorefrontStudio({
                         className="inline-flex shrink-0 items-center gap-2 rounded-xl px-5 py-3 text-xs font-semibold text-white shadow-sm transition hover:opacity-95 sm:text-sm"
                         style={{ backgroundColor: primary }}
                       >
-                        <span>산으로간고등어 반찬가게 메뉴 보기</span>
+                        <span>{ui.banchanBridgeCta}</span>
                         <ArrowRight className="h-4 w-4" />
                       </a>
                     </div>
@@ -2498,7 +2562,7 @@ export default function StorefrontStudio({
                           <div id={`product-price-${prod.id}`}>
                             {prod.originalPrice > prod.price && (
                               <span className="block text-xs text-slate-400 line-through">
-                                정상가 {prod.originalPrice.toLocaleString()}원
+                                {ui.regularPricePrefix}{formatStorePrice(prod.originalPrice, locale)}
                               </span>
                             )}
                             <div className="flex items-baseline gap-2">
@@ -2508,7 +2572,7 @@ export default function StorefrontStudio({
                                 </span>
                               )}
                               <span className="text-2xl font-semibold text-slate-900">
-                                {prod.price.toLocaleString()}원
+                                {formatStorePrice(prod.price, locale)}
                               </span>
                             </div>
                           </div>
@@ -2521,7 +2585,7 @@ export default function StorefrontStudio({
                               className="inline-flex items-center gap-1.5 rounded-2xl border border-slate-300 bg-white px-4 py-3.5 text-xs font-semibold text-slate-800 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-45 sm:text-sm"
                             >
                               <ShoppingCart className="h-4 w-4" />
-                              {prod.inStock === false ? '일시품절' : '장바구니'}
+                              {prod.inStock === false ? ui.tempSoldOut : ui.addToCart}
                             </button>
                             <button
                               type="button"
@@ -2531,7 +2595,7 @@ export default function StorefrontStudio({
                               style={prod.inStock === false ? undefined : { backgroundColor: primary }}
                             >
                               <ShoppingBag className="h-4 w-4" />
-                              {prod.inStock === false ? '품절' : '바로 구매하기'}
+                              {prod.inStock === false ? ui.soldOut : ui.buyNow}
                             </button>
                           </div>
                         </div>
@@ -2671,7 +2735,7 @@ export default function StorefrontStudio({
                       className="text-[11px] font-semibold uppercase tracking-wider"
                       style={{ color: primary }}
                     >
-                      사업 철학
+                      {ui.philosophyLabel}
                     </p>
                     <p className="font-serif-kr mt-1 text-base font-bold text-stone-900 sm:text-lg">
                       “{config.sections.about.philosophy}”
@@ -2766,7 +2830,7 @@ export default function StorefrontStudio({
                             }`}
                           />
                           <span className="absolute bottom-3 right-3 rounded-full bg-stone-900/75 px-3 py-1 text-[11px] font-medium text-white backdrop-blur-xs transition group-hover:bg-stone-900">
-                            크게 보기
+                            {ui.zoomBtn}
                           </span>
                         </button>
                         <div className="flex flex-1 flex-col p-6 sm:p-7">
@@ -2821,25 +2885,25 @@ export default function StorefrontStudio({
 
                       <div className="mt-6 grid gap-3 sm:grid-cols-2">
                         <div className="rounded-2xl border border-stone-200/80 bg-white px-4 py-3.5">
-                          <p className="text-[11px] font-medium text-stone-500">운영 요일</p>
+                          <p className="text-[11px] font-medium text-stone-500">{ui.daysLabel}</p>
                           <p className="mt-1 text-sm font-bold text-stone-900">
                             {config.sections.credentialsAndVisit.visitInfo.openDays}
                           </p>
                         </div>
                         <div className="rounded-2xl border border-stone-200/80 bg-white px-4 py-3.5">
-                          <p className="text-[11px] font-medium text-stone-500">영업시간</p>
+                          <p className="text-[11px] font-medium text-stone-500">{ui.hoursLabel}</p>
                           <p className="mt-1 text-sm font-bold text-stone-900">
                             {config.sections.credentialsAndVisit.visitInfo.openHours}
                           </p>
                         </div>
                         <div className="rounded-2xl border border-stone-200/80 bg-white px-4 py-3.5">
-                          <p className="text-[11px] font-medium text-stone-500">브레이크타임</p>
+                          <p className="text-[11px] font-medium text-stone-500">{ui.breakTimeLabel}</p>
                           <p className="mt-1 text-sm font-bold text-stone-900">
                             {config.sections.credentialsAndVisit.visitInfo.breakTime}
                           </p>
                         </div>
                         <div className="rounded-2xl border border-stone-200/80 bg-white px-4 py-3.5">
-                          <p className="text-[11px] font-medium text-stone-500">라스트오더</p>
+                          <p className="text-[11px] font-medium text-stone-500">{ui.lastOrderLabel}</p>
                           <p className="mt-1 text-sm font-bold" style={{ color: primary }}>
                             {config.sections.credentialsAndVisit.visitInfo.lastOrder}
                           </p>
@@ -2864,23 +2928,23 @@ export default function StorefrontStudio({
                           </span>
                           <div>
                             <p className="text-[11px] font-semibold uppercase tracking-wider text-stone-500">
-                              LOCATION & CONTACT
+                              {ui.locationEyebrow}
                             </p>
                             <h3 className="font-serif-kr text-lg font-bold text-stone-900">
-                              오시는 길 · 전화 문의
+                              {ui.locationTitle}
                             </h3>
                           </div>
                         </div>
 
                         <div className="mt-6 space-y-4">
                           <div>
-                            <p className="text-[11px] font-medium text-stone-500">매장 주소</p>
+                            <p className="text-[11px] font-medium text-stone-500">{ui.addressLabel}</p>
                             <p className="mt-1 text-sm font-semibold leading-relaxed text-stone-900">
                               {config.sections.credentialsAndVisit.visitInfo.address}
                             </p>
                           </div>
                           <div>
-                            <p className="text-[11px] font-medium text-stone-500">대표 전화</p>
+                            <p className="text-[11px] font-medium text-stone-500">{ui.phoneLabel}</p>
                             <a
                               href={`tel:${config.sections.credentialsAndVisit.visitInfo.phone.replace(/[^0-9]/g, '')}`}
                               className="mt-1 inline-flex items-center gap-2 text-lg font-bold text-stone-900 hover:underline"
@@ -2901,7 +2965,7 @@ export default function StorefrontStudio({
                             className="inline-flex w-full items-center justify-center gap-2 rounded-2xl px-5 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:opacity-95"
                             style={{ backgroundColor: primary }}
                           >
-                            <span>네이버 지도에서 길찾기</span>
+                            <span>{ui.naverMapBtn}</span>
                             <ExternalLink className="h-4 w-4" />
                           </a>
                         )}
@@ -2910,7 +2974,7 @@ export default function StorefrontStudio({
                           className="inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-stone-300 bg-white px-5 py-3 text-xs font-semibold text-stone-800 transition hover:bg-stone-50 sm:text-sm"
                         >
                           <Phone className="h-4 w-4" />
-                          <span>매장 전화 연결하기</span>
+                          <span>{ui.callStoreBtn}</span>
                         </a>
                       </div>
                     </div>
@@ -2929,6 +2993,7 @@ export default function StorefrontStudio({
           brandName={config.brand.name}
           layoutStyle={layoutStyle}
           showStudioIndex={showIndexBadge}
+          locale={locale}
         />
 
         {/* 5-2. 베스트 텍스트 고객 후기 */}
@@ -3016,6 +3081,7 @@ export default function StorefrontStudio({
           layoutStyle={layoutStyle}
           communityConfig={config.sections.community}
           showStudioIndex={showIndexBadge}
+          locale={locale}
         />
 
         {/* 5-4. 자주 묻는 질문 (FAQ) */}
@@ -3113,7 +3179,7 @@ export default function StorefrontStudio({
                   <p className="text-base font-semibold text-slate-900">{config.brand.name}</p>
                 )}
                 <p id="field-footer-company" className="w-fit">
-                  상호명: {config.company.companyName} | 대표자: {config.company.ceoName} | 사업자등록번호:{' '}
+                  {ui.companyLabel}: {config.company.companyName} | {ui.ceoLabel}: {config.company.ceoName} | {ui.bizNoLabel}:{' '}
                   {config.company.businessNumber}
                 </p>
                 {config.company.address && (
@@ -3128,7 +3194,7 @@ export default function StorefrontStudio({
                 )}
               </div>
               <div className="space-y-2 sm:text-right">
-                <p className="text-xs font-semibold text-slate-700">고객센터 / 주문문의</p>
+                <p className="text-xs font-semibold text-slate-700">{ui.csTitle}</p>
                 {config.company.phone && (
                   <p
                     id="field-footer-phone"
@@ -3156,7 +3222,7 @@ export default function StorefrontStudio({
                 href="/admin01"
                 className="rounded-lg border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-slate-600 transition hover:bg-slate-100 hover:text-slate-900"
               >
-                스토어 관리
+                {ui.storeAdminBtn}
               </Link>
             </div>
           </div>
@@ -3171,7 +3237,7 @@ export default function StorefrontStudio({
               <div className="flex items-center gap-2">
                 <ShoppingCart className="h-5 w-5" style={{ color: primary }} />
                 <h3 className="text-base font-semibold text-slate-900">
-                  장바구니 ({totalCartCount})
+                  {ui.cartTitle} ({totalCartCount})
                 </h3>
               </div>
               <button
@@ -3188,10 +3254,10 @@ export default function StorefrontStudio({
                 <div className="flex h-full flex-col items-center justify-center text-center text-slate-400">
                   <ShoppingBag className="h-12 w-12 opacity-30" />
                   <p className="mt-3 text-sm font-medium text-slate-600">
-                    장바구니가 비어 있습니다.
+                    {ui.cartEmptyTitle}
                   </p>
                   <p className="mt-1 text-xs text-slate-400">
-                    마음에 드는 상품을 담아 한 번에 주문해 보세요!
+                    {ui.cartEmptyDesc}
                   </p>
                 </div>
               ) : (
@@ -3241,7 +3307,7 @@ export default function StorefrontStudio({
                           </div>
 
                           <span className="text-sm font-semibold text-slate-900">
-                            {(item.product.price * item.quantity).toLocaleString()}원
+                            {formatStorePrice(item.product.price * item.quantity, locale)}
                           </span>
                         </div>
                       </div>
@@ -3254,9 +3320,9 @@ export default function StorefrontStudio({
             {cart.length > 0 && (
               <div className="border-t border-slate-200 bg-slate-50 p-6 space-y-4">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-medium text-slate-500">총 결제 예정 금액</span>
+                  <span className="text-xs font-medium text-slate-500">{ui.cartTotalLabel}</span>
                   <span className="text-xl font-semibold text-slate-900">
-                    {totalCartAmount.toLocaleString()}원
+                    {formatStorePrice(totalCartAmount, locale)}
                   </span>
                 </div>
                 <button
@@ -3265,7 +3331,7 @@ export default function StorefrontStudio({
                   className="w-full rounded-2xl py-3.5 text-sm font-semibold text-white shadow-md transition hover:opacity-95"
                   style={{ backgroundColor: primary }}
                 >
-                  총 {totalCartCount}개 상품 한 번에 주문하기 →
+                  {ui.cartCheckoutPrefix}{totalCartCount}{ui.cartCheckoutSuffix}
                 </button>
               </div>
             )}
@@ -3287,11 +3353,11 @@ export default function StorefrontStudio({
                 {totalCartCount}
               </span>
               <div>
-                <p className="text-xs font-bold">장바구니에 상품이 담겨 있어요</p>
-                <p className="text-[11px] text-white/85">눌러서 바로 결제 & 포인트·쿠폰 적용</p>
+                <p className="text-xs font-bold">{ui.floatingCartTitle}</p>
+                <p className="text-[11px] text-white/85">{ui.floatingCartDesc}</p>
               </div>
             </div>
-            <span className="text-sm font-extrabold">{totalCartAmount.toLocaleString()}원 →</span>
+            <span className="text-sm font-extrabold">{formatStorePrice(totalCartAmount, locale)} →</span>
           </button>
         </div>
       )}

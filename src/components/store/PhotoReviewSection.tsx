@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import ImagePickerField from '@/components/ui/ImagePickerField';
 import StudioIndexBadge from '@/components/store/StudioIndexBadge';
+import { StoreLocale, getStoreUiText } from '@/lib/store-i18n';
 import {
   BoardCommentItem,
   BoardPostItem,
@@ -29,6 +30,7 @@ interface PhotoReviewSectionProps {
   brandName: string;
   layoutStyle: StoreLayoutStyle;
   showStudioIndex?: boolean;
+  locale?: StoreLocale;
 }
 
 interface UnifiedPhotoReview {
@@ -53,7 +55,9 @@ export default function PhotoReviewSection({
   brandName,
   layoutStyle,
   showStudioIndex = false,
+  locale = 'ko',
 }: PhotoReviewSectionProps) {
+  const ui = getStoreUiText(locale);
   const [boardReviews, setBoardReviews] = useState<BoardPostItem[]>([]);
   const [likedIds, setLikedIds] = useState<Record<string, boolean>>({});
   const [localLikesOffset, setLocalLikesOffset] = useState<Record<string, number>>({});
@@ -332,7 +336,7 @@ export default function PhotoReviewSection({
             style={{ backgroundColor: primaryColor }}
           >
             <Camera className="h-4 w-4" />
-            <span>포토 후기 올리기</span>
+            <span>{ui.writeReviewBtn}</span>
           </button>
         </div>
 
@@ -346,7 +350,7 @@ export default function PhotoReviewSection({
         {unifiedList.length === 0 ? (
           <div className="mt-8 rounded-3xl border border-dashed border-slate-200 bg-slate-50/70 py-14 text-center">
             <p className="text-sm font-medium text-slate-500">
-              아직 등록된 포토 리뷰가 없습니다. 첫 번째 포토 후기의 주인공이 되어보세요!
+              {ui.emptyPhotoReviews}
             </p>
           </div>
         ) : (
@@ -450,7 +454,7 @@ export default function PhotoReviewSection({
                     className="rounded-full px-2.5 py-0.5 text-[11px] font-medium text-white"
                     style={{ backgroundColor: primaryColor }}
                   >
-                    실구매 포토후기
+                    {ui.verifiedPhotoBadge}
                   </span>
                   <div className="flex items-center gap-0.5 text-amber-400">
                     {Array.from({ length: selectedReview.rating }).map((_, idx) => (
@@ -460,7 +464,7 @@ export default function PhotoReviewSection({
                 </div>
 
                 <p className="mt-3 text-xs font-medium text-slate-500">
-                  구매 상품: {selectedReview.productName}
+                  {ui.purchasedItemPrefix}{selectedReview.productName}
                 </p>
                 {selectedReview.title && (
                   <h4 className="mt-1 text-base font-semibold text-slate-900">
@@ -582,7 +586,7 @@ export default function PhotoReviewSection({
                       likedIds[selectedReview.id] ? 'fill-rose-500 text-rose-500' : ''
                     }`}
                   />
-                  <span>도움돼요 ({selectedReview.likes})</span>
+                  <span>{ui.helpfulBtn} ({selectedReview.likes})</span>
                 </button>
               </div>
             </div>
