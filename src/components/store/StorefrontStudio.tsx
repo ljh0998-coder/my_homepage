@@ -80,17 +80,17 @@ export default function StorefrontStudio({
 
   useEffect(() => {
     try {
-      const savedLocale = localStorage.getItem(STORE_LOCALE_STORAGE_KEY);
-      if (savedLocale === 'en' || savedLocale === 'ko') {
-        setLocale(savedLocale);
+      localStorage.removeItem(STORE_LOCALE_STORAGE_KEY);
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('lang') === 'en') {
+        setLocale('en');
+      } else {
+        setLocale('ko');
       }
     } catch {}
   }, []);
 
   useEffect(() => {
-    try {
-      localStorage.setItem(STORE_LOCALE_STORAGE_KEY, locale);
-    } catch {}
     if (typeof document !== 'undefined') {
       document.documentElement.lang = locale;
     }
