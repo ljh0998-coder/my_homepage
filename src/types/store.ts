@@ -21,6 +21,16 @@ export interface RestaurantMenuItem {
   isSignature?: boolean;
 }
 
+export interface CredentialCardItem {
+  id: string;
+  badge: string;
+  title: string;
+  subtitle?: string;
+  description: string;
+  imageUrl: string;
+  imageFit?: 'cover' | 'contain';
+}
+
 export interface AboutStat {
   label: string;
   value: string;
@@ -103,6 +113,24 @@ export interface StoreConfig {
       philosophy?: string;
       imageUrl: string;
       stats: AboutStat[];
+    };
+    credentialsAndVisit?: {
+      enabled: boolean;
+      badge?: string;
+      title: string;
+      subtitle: string;
+      credentials: CredentialCardItem[];
+      visitInfo?: {
+        title?: string;
+        address: string;
+        phone: string;
+        openDays: string;
+        openHours: string;
+        breakTime: string;
+        lastOrder: string;
+        notice?: string;
+        naverMapUrl?: string;
+      };
     };
     usp: {
       enabled: boolean;

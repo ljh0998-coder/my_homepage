@@ -122,18 +122,55 @@
       "imageUrl": "/images/sangango/ceo-portrait.jpg",
       "stats": [
         {
-          "label": "원물 선별",
-          "value": "노르웨이 직선별"
+          "label": "블루리본 서베이",
+          "value": "3년 연속 수록"
         },
         {
-          "label": "조리 기술",
-          "value": "특허 화덕구이"
+          "label": "공식 특허 보유",
+          "value": "제 10-1319222호"
         },
         {
           "label": "함께 운영",
           "value": "식당 옆 반찬가게"
         }
       ]
+    },
+    "credentialsAndVisit": {
+      "enabled": true,
+      "badge": "CERTIFIED & VISIT INFO",
+      "title": "숫자와 기록이 증명하는 산으로간고등어",
+      "subtitle": "블루리본 3년 연속 수록과 특허받은 화덕 생선구이 기술, 그리고 매장 이용 안내입니다.",
+      "credentials": [
+        {
+          "id": "cred-blueribbon",
+          "badge": "BLUE RIBBON · 2024 · 2025 · 2026",
+          "title": "블루리본 서베이 3년 연속 수록",
+          "subtitle": "대한민국 대표 맛집 가이드 공식 선정",
+          "description": "2024년, 2025년, 2026년 3년 연속 블루리본 서베이에 수록되며 노르웨이 직선별 화덕 생선구이와 산골 상차림의 변함없는 맛을 인정받았습니다.",
+          "imageUrl": "/images/sangango/blue-ribbon.jpg",
+          "imageFit": "cover"
+        },
+        {
+          "id": "cred-patent",
+          "badge": "특허 제 10-1319222 호",
+          "title": "균일한 굽기가 가능한 생선구이장치 특허",
+          "subtitle": "특허권자 (주)산간고 · 등록일 2013년 10월 10일",
+          "description": "특허청에 정식 등록된 (주)산간고만의 화덕 생선구이 기술로, 생선 속까지 균일하게 익혀 겉은 바삭하고 속은 촉촉한 최상의 식감을 구현합니다.",
+          "imageUrl": "/images/sangango/patent-certificate.jpg",
+          "imageFit": "contain"
+        }
+      ],
+      "visitInfo": {
+        "title": "산으로간고등어 매장 영업시간 및 오시는 길",
+        "address": "경기도 용인시 수지구 고기로 126 (동천동)",
+        "phone": "0507-1306-6823",
+        "openDays": "월 ~ 일 (매일 운영)",
+        "openHours": "10:50 - 21:00",
+        "breakTime": "15:50 - 17:00",
+        "lastOrder": "20:15",
+        "notice": "대기고객이 많을 경우 조기마감 될 수 있습니다.",
+        "naverMapUrl": "https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%9A%A9%EC%9D%B8%EC%8B%9C%20%EC%88%98%EC%A7%80%EA%B5%AC%20%EA%B3%A0%EA%B8%B0%EB%A1%9C%20126%20%EC%82%B0%EC%9C%BC%EB%A1%9C%EA%B0%84%EA%B3%A0%EB%93%B1%EC%96%B4"
+      }
     },
     "usp": {
       "enabled": true,
@@ -148,7 +185,7 @@
         {
           "icon": "Flame",
           "title": "특허받은 화덕 생선구이",
-          "desc": "겉은 바삭하고 속은 촉촉하게 구워냅니다."
+          "desc": "겉은 바삭하고 속은 촉촉하게 구워냅니다. (특허 제 10-1319222 호)"
         },
         {
           "icon": "Utensils",
@@ -265,17 +302,22 @@
           "id": "faq-sgg-3",
           "question": "고등어는 어떤 원물을 사용하시나요?",
           "answer": "좋은 고등어를 찾기 위해 노르웨이 현지까지 직접 다녀와 선별한 원물만 사용합니다."
+        },
+        {
+          "id": "faq-sgg-4",
+          "question": "매장 위치와 영업시간, 브레이크타임이 궁금해요.",
+          "answer": "경기도 용인시 수지구 고기로 126 (동천동)에 위치해 있으며, 월~일 매일 10:50~21:00 운영합니다. 브레이크타임은 15:50~17:00, 라스트오더는 20:15이며 대기고객이 많을 경우 조기마감 될 수 있습니다. 문의: 0507-1306-6823"
         }
       ]
     }
   },
   "company": {
-    "companyName": "산으로간고등어 (산으로간고등어 반찬가게)",
+    "companyName": "(주)산간고 · 산으로간고등어 (산으로간고등어 반찬가게)",
     "ceoName": "대표자명 입력 필요",
     "businessNumber": "사업자등록번호 입력 필요",
-    "phone": "전화번호 입력 필요",
-    "address": "매장 주소 입력 필요",
-    "hours": "영업시간 입력 필요",
+    "phone": "0507-1306-6823",
+    "address": "경기도 용인시 수지구 고기로 126 (동천동)",
+    "hours": "매일(월~일) 10:50 - 21:00 · 브레이크타임 15:50 - 17:00 · 라스트오더 20:15 (대기고객이 많을 경우 조기마감 될 수 있습니다)",
     "instagram": "@sangango_official"
   },
   "geo": {

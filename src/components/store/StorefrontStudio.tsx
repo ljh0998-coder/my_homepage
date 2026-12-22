@@ -29,6 +29,8 @@ import {
   Compass,
   Utensils,
   Store,
+  ExternalLink,
+  BadgeCheck,
 } from 'lucide-react';
 import { StoreConfig, ProductItem, StoreLayoutStyle, CustomerProfile } from '@/types/store';
 import StorePopupModal from '@/components/store/StorePopupModal';
@@ -196,6 +198,11 @@ export default function StorefrontStudio({
   const [isCartCheckout, setIsCartCheckout] = useState(false);
   const [cartDrawerOpen, setCartDrawerOpen] = useState(false);
   const [cartToast, setCartToast] = useState<string | null>(null);
+  const [previewImageModal, setPreviewImageModal] = useState<{
+    imageUrl: string;
+    title: string;
+    subtitle?: string;
+  } | null>(null);
   const [spotlightInfo, setSpotlightInfo] = useState<{
     indexCode?: string;
     label: string;
@@ -2236,6 +2243,19 @@ export default function StorefrontStudio({
                           {restaurantMenu.notice}
                         </p>
                       )}
+                      {config.sections.credentialsAndVisit?.enabled &&
+                        config.sections.credentialsAndVisit.visitInfo && (
+                          <div className="mt-3">
+                            <a
+                              href="#visit-info"
+                              className="inline-flex items-center gap-1.5 rounded-full border border-stone-300 bg-white px-4 py-1.5 text-xs font-semibold text-stone-700 transition hover:bg-stone-50"
+                            >
+                              <Clock className="h-3.5 w-3.5" style={{ color: primary }} />
+                              <span>매장 영업시간·오시는 길 보기</span>
+                              <ArrowRight className="h-3.5 w-3.5" />
+                            </a>
+                          </div>
+                        )}
                     </div>
 
                     {/* 대표 시그니처 메뉴 강조 카드 */}
@@ -2691,6 +2711,216 @@ export default function StorefrontStudio({
           </section>
         )}
 
+        {/* 4-2. 공식 인증(블루리본·특허증) & 매장 영업시간·오시는 길 */}
+        {config.sections.credentialsAndVisit?.enabled && (
+          <section
+            id="trust-info"
+            className="border-b border-stone-200/80 bg-[#FAF8F5] py-16 sm:py-24"
+          >
+            <div className="mx-auto max-w-6xl px-4 sm:px-6">
+              <div className="text-center">
+                <span
+                  className="inline-flex items-center gap-1.5 rounded-full border border-stone-200 bg-white px-3.5 py-1 text-xs font-semibold uppercase tracking-wider shadow-xs"
+                  style={{ color: primary }}
+                >
+                  <BadgeCheck className="h-3.5 w-3.5" />
+                  {config.sections.credentialsAndVisit.badge || 'CERTIFIED QUALITY · 공식 인증 & 매장 안내'}
+                </span>
+                <h2 className="font-serif-kr mt-3 text-2xl font-bold text-stone-900 sm:text-3xl">
+                  {config.sections.credentialsAndVisit.title}
+                </h2>
+                <p className="mx-auto mt-2 max-w-2xl text-xs leading-relaxed text-stone-600 sm:text-sm">
+                  {config.sections.credentialsAndVisit.subtitle}
+                </p>
+              </div>
+
+              {config.sections.credentialsAndVisit.credentials.length > 0 && (
+                <div className="mt-12 grid gap-6 md:grid-cols-2">
+                  {config.sections.credentialsAndVisit.credentials.map((cred) => {
+                    const isContain = cred.imageFit === 'contain';
+                    return (
+                      <div
+                        key={cred.id}
+                        className="flex flex-col overflow-hidden rounded-3xl border border-stone-200/90 bg-white shadow-xs transition hover:shadow-lg"
+                      >
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setPreviewImageModal({
+                              imageUrl: cred.imageUrl,
+                              title: cred.title,
+                              subtitle: cred.subtitle,
+                            })
+                          }
+                          className={`group relative aspect-[4/3] w-full overflow-hidden text-left ${
+                            isContain ? 'bg-stone-50 p-4 sm:p-5' : 'bg-stone-100'
+                          }`}
+                          aria-label={`${cred.title} 크게 보기`}
+                        >
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={cred.imageUrl}
+                            alt={cred.title}
+                            className={`h-full w-full transition duration-500 group-hover:scale-[1.02] ${
+                              isContain ? 'object-contain' : 'object-cover'
+                            }`}
+                          />
+                          <span className="absolute bottom-3 right-3 rounded-full bg-stone-900/75 px-3 py-1 text-[11px] font-medium text-white backdrop-blur-xs transition group-hover:bg-stone-900">
+                            크게 보기
+                          </span>
+                        </button>
+                        <div className="flex flex-1 flex-col p-6 sm:p-7">
+                          <span
+                            className="w-fit rounded-full px-3 py-1 text-[11px] font-semibold text-white"
+                            style={{ backgroundColor: primary }}
+                          >
+                            {cred.badge}
+                          </span>
+                          <h3 className="font-serif-kr mt-3 text-xl font-bold text-stone-900">
+                            {cred.title}
+                          </h3>
+                          {cred.subtitle && (
+                            <p className="mt-1 text-xs font-medium text-stone-500">
+                              {cred.subtitle}
+                            </p>
+                          )}
+                          <p className="mt-3 text-sm leading-relaxed text-stone-600">
+                            {cred.description}
+                          </p>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+
+              {config.sections.credentialsAndVisit.visitInfo && (
+                <div
+                  id="visit-info"
+                  className="mt-8 overflow-hidden rounded-3xl border border-stone-200/90 bg-white shadow-xs"
+                >
+                  <div className="grid md:grid-cols-12">
+                    <div className="border-b border-stone-200/80 bg-[#FAF6F0]/70 p-6 sm:p-8 md:col-span-7 md:border-b-0 md:border-r">
+                      <div className="flex items-center gap-2">
+                        <span
+                          className="flex h-9 w-9 items-center justify-center rounded-xl text-white"
+                          style={{ backgroundColor: primary }}
+                        >
+                          <Clock className="h-5 w-5" />
+                        </span>
+                        <div>
+                          <p className="text-[11px] font-semibold uppercase tracking-wider text-stone-500">
+                            OPENING HOURS
+                          </p>
+                          <h3 className="font-serif-kr text-lg font-bold text-stone-900 sm:text-xl">
+                            {config.sections.credentialsAndVisit.visitInfo.title ||
+                              '영업시간 안내'}
+                          </h3>
+                        </div>
+                      </div>
+
+                      <div className="mt-6 grid gap-3 sm:grid-cols-2">
+                        <div className="rounded-2xl border border-stone-200/80 bg-white px-4 py-3.5">
+                          <p className="text-[11px] font-medium text-stone-500">운영 요일</p>
+                          <p className="mt-1 text-sm font-bold text-stone-900">
+                            {config.sections.credentialsAndVisit.visitInfo.openDays}
+                          </p>
+                        </div>
+                        <div className="rounded-2xl border border-stone-200/80 bg-white px-4 py-3.5">
+                          <p className="text-[11px] font-medium text-stone-500">영업시간</p>
+                          <p className="mt-1 text-sm font-bold text-stone-900">
+                            {config.sections.credentialsAndVisit.visitInfo.openHours}
+                          </p>
+                        </div>
+                        <div className="rounded-2xl border border-stone-200/80 bg-white px-4 py-3.5">
+                          <p className="text-[11px] font-medium text-stone-500">브레이크타임</p>
+                          <p className="mt-1 text-sm font-bold text-stone-900">
+                            {config.sections.credentialsAndVisit.visitInfo.breakTime}
+                          </p>
+                        </div>
+                        <div className="rounded-2xl border border-stone-200/80 bg-white px-4 py-3.5">
+                          <p className="text-[11px] font-medium text-stone-500">라스트오더</p>
+                          <p className="mt-1 text-sm font-bold" style={{ color: primary }}>
+                            {config.sections.credentialsAndVisit.visitInfo.lastOrder}
+                          </p>
+                        </div>
+                      </div>
+
+                      {config.sections.credentialsAndVisit.visitInfo.notice && (
+                        <div className="mt-4 rounded-2xl border border-amber-200/90 bg-amber-50/90 px-4 py-3 text-xs font-medium text-amber-900">
+                          ※ {config.sections.credentialsAndVisit.visitInfo.notice}
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="flex flex-col justify-between p-6 sm:p-8 md:col-span-5">
+                      <div>
+                        <div className="flex items-center gap-2">
+                          <span
+                            className="flex h-9 w-9 items-center justify-center rounded-xl text-white"
+                            style={{ backgroundColor: primary }}
+                          >
+                            <MapPin className="h-5 w-5" />
+                          </span>
+                          <div>
+                            <p className="text-[11px] font-semibold uppercase tracking-wider text-stone-500">
+                              LOCATION & CONTACT
+                            </p>
+                            <h3 className="font-serif-kr text-lg font-bold text-stone-900">
+                              오시는 길 · 전화 문의
+                            </h3>
+                          </div>
+                        </div>
+
+                        <div className="mt-6 space-y-4">
+                          <div>
+                            <p className="text-[11px] font-medium text-stone-500">매장 주소</p>
+                            <p className="mt-1 text-sm font-semibold leading-relaxed text-stone-900">
+                              {config.sections.credentialsAndVisit.visitInfo.address}
+                            </p>
+                          </div>
+                          <div>
+                            <p className="text-[11px] font-medium text-stone-500">대표 전화</p>
+                            <a
+                              href={`tel:${config.sections.credentialsAndVisit.visitInfo.phone.replace(/[^0-9]/g, '')}`}
+                              className="mt-1 inline-flex items-center gap-2 text-lg font-bold text-stone-900 hover:underline"
+                            >
+                              <Phone className="h-4 w-4" style={{ color: primary }} />
+                              <span>{config.sections.credentialsAndVisit.visitInfo.phone}</span>
+                            </a>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="mt-6 flex flex-col gap-2.5">
+                        {config.sections.credentialsAndVisit.visitInfo.naverMapUrl && (
+                          <a
+                            href={config.sections.credentialsAndVisit.visitInfo.naverMapUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex w-full items-center justify-center gap-2 rounded-2xl px-5 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:opacity-95"
+                            style={{ backgroundColor: primary }}
+                          >
+                            <span>네이버 지도에서 길찾기</span>
+                            <ExternalLink className="h-4 w-4" />
+                          </a>
+                        )}
+                        <a
+                          href={`tel:${config.sections.credentialsAndVisit.visitInfo.phone.replace(/[^0-9]/g, '')}`}
+                          className="inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-stone-300 bg-white px-5 py-3 text-xs font-semibold text-stone-800 transition hover:bg-stone-50 sm:text-sm"
+                        >
+                          <Phone className="h-4 w-4" />
+                          <span>매장 전화 연결하기</span>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+          </section>
+        )}
+
         {/* 5-1. 인스타형 포토리뷰 갤러리 */}
         <PhotoReviewSection
           photoReviewsConfig={config.sections.photoReviews}
@@ -3125,6 +3355,46 @@ export default function StorefrontStudio({
             setRegisterModalOpen(true);
           }}
         />
+      )}
+
+      {/* 인증서·블루리본 이미지 확대 모달 */}
+      {previewImageModal && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 p-4 backdrop-blur-xs"
+          onClick={() => setPreviewImageModal(null)}
+        >
+          <div
+            className="relative max-h-[92vh] w-full max-w-3xl overflow-hidden rounded-3xl bg-white shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between border-b border-stone-200 px-5 py-3.5">
+              <div className="min-w-0 pr-4">
+                <h3 className="truncate text-sm font-bold text-stone-900 sm:text-base">
+                  {previewImageModal.title}
+                </h3>
+                {previewImageModal.subtitle && (
+                  <p className="truncate text-xs text-stone-500">{previewImageModal.subtitle}</p>
+                )}
+              </div>
+              <button
+                type="button"
+                onClick={() => setPreviewImageModal(null)}
+                className="shrink-0 rounded-full p-2 text-stone-500 hover:bg-stone-100 hover:text-stone-900"
+                aria-label="확대 창 닫기"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+            <div className="flex max-h-[80vh] items-center justify-center bg-stone-50 p-4">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={previewImageModal.imageUrl}
+                alt={previewImageModal.title}
+                className="max-h-[75vh] w-auto rounded-xl object-contain shadow-sm"
+              />
+            </div>
+          </div>
+        </div>
       )}
 
       {/* 메인 이벤트·공지 팝업 (관리자 팝업관리와 100% 실시간 연동!) */}
