@@ -1,0 +1,629 @@
+{
+  "customers": [
+    {
+      "id": "cust-1",
+      "name": "김지현",
+      "phone": "010-2345-6789",
+      "email": "jihyun.kim@example.com",
+      "gender": "female",
+      "birth_date": "1993-04-15",
+      "marketing_consent": true,
+      "purchase_count": 6,
+      "total_spent": 148200,
+      "last_order_at": "2026-12-15T11:20:00+09:00",
+      "memo": "화덕고등어구이 정기 재구매 · 반찬가게 홍타리 총각김치 선호",
+      "created_at": "2026-04-12T10:00:00+09:00",
+      "tags": [
+        "#화덕고등어구이",
+        "#홍타리총각김치",
+        "#VIP케어"
+      ],
+      "points": 4500,
+      "stamps": 9,
+      "avg_cycle_days": 25,
+      "last_contacted_at": "2026-12-16T13:25:45.768Z",
+      "coupons": [
+        "SECRET3000"
+      ]
+    },
+    {
+      "id": "cust-2",
+      "name": "이준호",
+      "phone": "010-8765-4321",
+      "email": "junho.lee@example.com",
+      "gender": "male",
+      "birth_date": "1988-09-22",
+      "marketing_consent": true,
+      "purchase_count": 4,
+      "total_spent": 112000,
+      "last_order_at": "2026-12-10T15:40:00+09:00",
+      "memo": "고추장아찌 무침·총각김치 반찬 세트 단골",
+      "created_at": "2026-05-18T14:30:00+09:00",
+      "tags": [
+        "#반찬가게단골",
+        "#정기재구매"
+      ],
+      "points": 2800,
+      "stamps": 6,
+      "avg_cycle_days": 14,
+      "last_contacted_at": null,
+      "coupons": [
+        "FREESHIP"
+      ]
+    },
+    {
+      "id": "cust-3",
+      "name": "박서연",
+      "phone": "010-3456-7890",
+      "email": "seoyeon.park@example.com",
+      "gender": "female",
+      "birth_date": "1984-11-03",
+      "marketing_consent": true,
+      "purchase_count": 3,
+      "total_spent": 74500,
+      "last_order_at": "2026-09-15T09:10:00+09:00",
+      "memo": "이탈 위기 단골 (마지막 주문 후 재방문 알림 대상)",
+      "created_at": "2026-03-04T12:00:00+09:00",
+      "tags": [
+        "#이탈주의",
+        "#가족식사"
+      ],
+      "points": 1500,
+      "stamps": 4,
+      "avg_cycle_days": 30,
+      "last_contacted_at": null,
+      "coupons": [
+        "WINBACK5000",
+        "BIRTHDAY5000"
+      ]
+    },
+    {
+      "id": "cust-4",
+      "name": "최동훈",
+      "phone": "010-9988-7766",
+      "email": "donghoon.choi@example.com",
+      "gender": "male",
+      "birth_date": "1979-06-18",
+      "marketing_consent": true,
+      "purchase_count": 2,
+      "total_spent": 43800,
+      "last_order_at": "2026-10-25T18:05:00+09:00",
+      "memo": "부모님 댁 화덕고등어구이·김치 택배 주문",
+      "created_at": "2026-06-20T16:15:00+09:00",
+      "tags": [
+        "#효도선물",
+        "#화덕고등어구이"
+      ],
+      "points": 1000,
+      "stamps": 3,
+      "avg_cycle_days": 35,
+      "last_contacted_at": null,
+      "coupons": []
+    },
+    {
+      "id": "cust-5",
+      "name": "정유진",
+      "phone": "010-5432-1098",
+      "email": "yujin.jung@example.com",
+      "gender": "female",
+      "birth_date": "2001-02-14",
+      "marketing_consent": true,
+      "purchase_count": 0,
+      "total_spent": 0,
+      "last_order_at": null,
+      "memo": "회원가입 후 아직 첫 구매 전 (웰컴 쿠폰 타깃)",
+      "created_at": "2026-12-18T20:12:00+09:00",
+      "tags": [
+        "#신규회원",
+        "#웰컴타깃"
+      ],
+      "points": 1000,
+      "stamps": 1,
+      "avg_cycle_days": null,
+      "last_contacted_at": null,
+      "coupons": [
+        "WELCOME3000"
+      ]
+    },
+    {
+      "id": "cust-6",
+      "name": "강민수",
+      "phone": "010-6677-8899",
+      "email": "minsu.kang@example.com",
+      "gender": "male",
+      "birth_date": "1972-11-24",
+      "marketing_consent": true,
+      "purchase_count": 5,
+      "total_spent": 135000,
+      "last_order_at": "2026-12-19T13:45:00+09:00",
+      "memo": "화덕고등어구이 가족용 대량 구매 VIP",
+      "created_at": "2026-02-10T09:00:00+09:00",
+      "tags": [
+        "#대량구매",
+        "#화덕고등어구이",
+        "#VIP케어"
+      ],
+      "points": 5200,
+      "stamps": 9,
+      "avg_cycle_days": 20,
+      "last_contacted_at": "2026-12-16T13:25:45.768Z",
+      "coupons": [
+        "FREESHIP",
+        "BIRTHDAY5000"
+      ]
+    },
+    {
+      "id": "cust-7",
+      "name": "한소희",
+      "phone": "010-1122-3344",
+      "email": "sohee.han@example.com",
+      "gender": "female",
+      "birth_date": "1995-08-25",
+      "marketing_consent": true,
+      "purchase_count": 1,
+      "total_spent": 27800,
+      "last_order_at": "2026-09-02T11:30:00+09:00",
+      "memo": "첫 구매 후 재방문 대기 고객",
+      "created_at": "2026-09-02T11:25:00+09:00",
+      "tags": [
+        "#이탈주의",
+        "#첫구매단독"
+      ],
+      "points": 500,
+      "stamps": 2,
+      "avg_cycle_days": 30,
+      "last_contacted_at": null,
+      "coupons": []
+    },
+    {
+      "id": "cust-8",
+      "name": "윤태영",
+      "phone": "010-4455-6677",
+      "email": "taeyoung.yoon@example.com",
+      "gender": "male",
+      "birth_date": "1999-12-05",
+      "marketing_consent": false,
+      "purchase_count": 1,
+      "total_spent": 14900,
+      "last_order_at": "2026-11-29T17:00:00+09:00",
+      "memo": "마케팅 문자 수신 미동의",
+      "created_at": "2026-11-29T16:55:00+09:00",
+      "tags": [
+        "#수신미동의",
+        "#화덕고등어구이"
+      ],
+      "points": 500,
+      "stamps": 2,
+      "avg_cycle_days": 20,
+      "last_contacted_at": null,
+      "coupons": []
+    },
+    {
+      "id": "cust-9",
+      "name": "송하늘",
+      "phone": "010-7788-9900",
+      "email": "haneul.song@example.com",
+      "gender": "female",
+      "birth_date": "1991-05-19",
+      "marketing_consent": true,
+      "purchase_count": 0,
+      "total_spent": 0,
+      "last_order_at": null,
+      "memo": "식당 방문 후 반찬가게 QR로 가입한 신규 고객",
+      "created_at": "2026-12-20T21:30:00+09:00",
+      "tags": [
+        "#신규회원",
+        "#반찬가게유입"
+      ],
+      "points": 1000,
+      "stamps": 0,
+      "avg_cycle_days": null,
+      "last_contacted_at": null,
+      "coupons": [
+        "WELCOME3000"
+      ]
+    },
+    {
+      "id": "cust-10",
+      "name": "오성진",
+      "phone": "010-3131-8282",
+      "email": "sungjin.oh@example.com",
+      "gender": "male",
+      "birth_date": "1968-03-11",
+      "marketing_consent": true,
+      "purchase_count": 8,
+      "total_spent": 214000,
+      "last_order_at": "2026-12-17T10:15:00+09:00",
+      "memo": "홍타리 총각김치·고추장아찌 무침 꾸준한 VIP",
+      "created_at": "2026-01-15T11:20:00+09:00",
+      "tags": [
+        "#반찬가게단골",
+        "#대량구매",
+        "#VIP케어"
+      ],
+      "points": 7800,
+      "stamps": 8,
+      "avg_cycle_days": 28,
+      "last_contacted_at": "2026-12-16T13:25:45.768Z",
+      "coupons": [
+        "SECRET3000"
+      ]
+    },
+    {
+      "id": "cust-11",
+      "name": "배수빈",
+      "phone": "010-5959-1414",
+      "email": "subin.bae@example.com",
+      "gender": "female",
+      "birth_date": "1982-10-08",
+      "marketing_consent": true,
+      "purchase_count": 2,
+      "total_spent": 43800,
+      "last_order_at": "2026-11-24T19:30:00+09:00",
+      "memo": "고추장아찌 무침 재구매 고객",
+      "created_at": "2026-07-09T13:10:00+09:00",
+      "tags": [
+        "#고추장아찌무침",
+        "#정기재구매"
+      ],
+      "points": 1600,
+      "stamps": 5,
+      "avg_cycle_days": 22,
+      "last_contacted_at": null,
+      "coupons": []
+    },
+    {
+      "id": "cust-12",
+      "name": "임도현",
+      "phone": "010-2020-4848",
+      "email": "dohyun.lim@example.com",
+      "gender": "male",
+      "birth_date": "2002-09-03",
+      "marketing_consent": true,
+      "purchase_count": 0,
+      "total_spent": 0,
+      "last_order_at": null,
+      "memo": "매장 방문 후 온라인 단골 등록",
+      "created_at": "2026-12-21T09:40:00+09:00",
+      "tags": [
+        "#신규회원",
+        "#매장유입"
+      ],
+      "points": 1000,
+      "stamps": 1,
+      "avg_cycle_days": null,
+      "last_contacted_at": null,
+      "coupons": [
+        "WELCOME3000"
+      ]
+    }
+  ],
+  "orders": [
+    {
+      "id": "ord-1",
+      "order_number": "SGG-20261219-801",
+      "customer_id": "cust-6",
+      "customer_name": "강민수",
+      "customer_phone": "010-6677-8899",
+      "shipping_address": "수령지 입력 예시 (화덕고등어구이 2팩)",
+      "product_id": "prod-sgg-1",
+      "product_name": "화덕고등어구이 (1팩)",
+      "quantity": 2,
+      "amount": 11800,
+      "payment_method": "토스페이먼츠 카드결제",
+      "status": "PAID",
+      "created_at": "2026-12-19T13:45:00+09:00"
+    },
+    {
+      "id": "ord-2",
+      "order_number": "SGG-20261215-742",
+      "customer_id": "cust-1",
+      "customer_name": "김지현",
+      "customer_phone": "010-2345-6789",
+      "shipping_address": "수령지 입력 예시 (총각김치 1kg)",
+      "product_id": "prod-sgg-2",
+      "product_name": "홍타리 총각김치 (1kg)",
+      "quantity": 1,
+      "amount": 10000,
+      "payment_method": "토스 간편결제",
+      "status": "SHIPPING",
+      "created_at": "2026-12-15T11:20:00+09:00"
+    },
+    {
+      "id": "ord-3",
+      "order_number": "SGG-20261210-689",
+      "customer_id": "cust-2",
+      "customer_name": "이준호",
+      "customer_phone": "010-8765-4321",
+      "shipping_address": "수령지 입력 예시 (고추장아찌 무침 2팩)",
+      "product_id": "prod-sgg-3",
+      "product_name": "고추장아찌 무침 (1팩)",
+      "quantity": 2,
+      "amount": 11800,
+      "payment_method": "토스페이먼츠 카드결제",
+      "status": "COMPLETED",
+      "created_at": "2026-12-10T15:40:00+09:00"
+    }
+  ],
+  "crmLogs": [
+    {
+      "id": "log-1794489945768",
+      "segment_name": "전체 단골 고객",
+      "message": "[산으로간고등어] #{name} 단골님! 귀한 것을, 누구나, 매일. 식당 옆 반찬가게에서 준비한 홍타리 총각김치·고추장아찌 무침과 화덕고등어구이 혜택을 지금 확인해 보세요!",
+      "recipient_count": 8,
+      "is_simulation": true,
+      "created_at": "2026-12-16T13:25:45.768Z"
+    },
+    {
+      "id": "log-1",
+      "segment_name": "찐단골 VIP (3회 이상)",
+      "message": "[산으로간고등어] #{name} 단골님! 노르웨이에서 직접 고른 고등어를 특허받은 화덕에 구워 준비했습니다. 단골 전용 시크릿 할인 혜택을 챙겨드렸어요!",
+      "recipient_count": 4,
+      "is_simulation": true,
+      "created_at": "2026-12-05T14:00:00+09:00"
+    }
+  ],
+  "popups": [
+    {
+      "id": "pop-1",
+      "badge": "산으로간고등어 · 반찬가게",
+      "title": "귀한 것을, 누구나, 매일 — 단골 혜택 안내",
+      "content": "노르웨이에서 직접 고른 고등어를 특허받은 화덕에 겉바속촉으로 구워냈습니다.\n식당 옆 반찬가게의 홍타리 총각김치와 고추장아찌 무침도 함께 만나보세요!",
+      "image_url": "/images/sangango/product-mackerel.jpg",
+      "button_text": "대표 메뉴 3종 보러가기",
+      "link_url": "#products",
+      "theme": "warm",
+      "is_active": true,
+      "created_at": "2026-12-18T09:00:00+09:00"
+    },
+    {
+      "id": "pop-2",
+      "badge": "반찬가게 안내",
+      "title": "식당에서 드신 반찬, 이제 집에서도 드세요",
+      "content": "산으로간고등어 반찬가게의 인기 메뉴 홍타리 총각김치와 고추장아찌 무침을 자사몰에서도 간편하게 주문하실 수 있습니다.",
+      "image_url": "/images/sangango/product-chonggak.jpg",
+      "button_text": "대표 메뉴 확인하기",
+      "link_url": "#products",
+      "theme": "light",
+      "is_active": false,
+      "created_at": "2026-12-15T11:00:00+09:00"
+    }
+  ],
+  "boardPosts": [
+    {
+      "id": "post-1",
+      "type": "notice",
+      "title": "[공지] 귀한 것을, 누구나, 매일 — 산으로간고등어 공식 온라인 몰 안내",
+      "content": "안녕하세요, 산으로간고등어입니다.\n\n좋은 고등어를 찾아 노르웨이 현지까지 다녀오고, 특허받은 화덕에서 겉은 바삭하고 속은 촉촉하게 구워내고 있습니다. 식당에서 드신 산골 상차림 반찬은 옆 '산으로간고등어 반찬가게'와 이곳 온라인 몰에서도 만나보실 수 있습니다.",
+      "author_name": "산으로간고등어",
+      "author_phone": "",
+      "is_pinned": true,
+      "reply_content": null,
+      "replied_at": null,
+      "views": 128,
+      "created_at": "2026-12-01T10:00:00+09:00"
+    },
+    {
+      "id": "post-2",
+      "type": "notice",
+      "title": "화덕고등어구이 맛있게 데워 드시는 법 안내",
+      "content": "진공 포장을 뜯은 뒤 에어프라이어 180℃에서 5~7분 정도 데워주시면 겉은 바삭하고 속은 촉촉한 화덕 생선구이 식감을 그대로 즐기실 수 있습니다. 홍타리 총각김치, 고추장아찌 무침을 곁들이시면 더욱 든든한 한 끼가 됩니다!",
+      "author_name": "산으로간고등어",
+      "author_phone": "",
+      "is_pinned": false,
+      "reply_content": null,
+      "replied_at": null,
+      "views": 84,
+      "created_at": "2026-12-06T14:20:00+09:00"
+    },
+    {
+      "id": "post-3",
+      "type": "inquiry",
+      "title": "화덕고등어구이와 반찬가게 메뉴 함께 주문 가능한가요?",
+      "content": "부모님 댁에 보내드리려고 화덕고등어구이, 홍타리 총각김치, 고추장아찌 무침을 한꺼번에 묶음 주문하고 싶습니다!",
+      "author_name": "박민재",
+      "author_phone": "010-3322-1100",
+      "is_pinned": false,
+      "reply_content": "안녕하세요 고객님! 세 가지 메뉴 모두 장바구니에 담아 한 번에 주문하실 수 있습니다. 정성껏 준비해 보내드리겠습니다. 감사합니다!",
+      "replied_at": "2026-12-10T16:30:00+09:00",
+      "views": 31,
+      "created_at": "2026-12-10T15:10:00+09:00"
+    },
+    {
+      "id": "post-4",
+      "type": "inquiry",
+      "title": "홍타리 총각김치와 고추장아찌 무침 보관 방법이 궁금합니다.",
+      "content": "수령 후 냉장 보관하면 며칠 정도 신선하게 먹을 수 있을까요?",
+      "author_name": "이서윤",
+      "author_phone": "010-7744-8822",
+      "is_pinned": false,
+      "reply_content": null,
+      "replied_at": null,
+      "views": 18,
+      "created_at": "2026-12-18T11:05:00+09:00"
+    },
+    {
+      "id": "post-free-1",
+      "type": "free",
+      "title": "화덕고등어구이에 홍타리 총각김치 조합 진짜 최고네요!",
+      "content": "식당에서 먹고 너무 맛있어서 반찬가게에서도 사 오고 온라인으로도 주문했습니다. 어머니가 차려주시던 따뜻한 고등어 밥상 그대로라 가족들 모두 잘 먹었어요!",
+      "author_name": "윤지서(VIP)",
+      "author_phone": "",
+      "is_pinned": false,
+      "reply_content": "소중한 후기 감사합니다! 앞으로도 귀하고 좋은 것을 누구나 매일 드실 수 있도록 정성껏 준비하겠습니다.",
+      "replied_at": "2026-12-19T14:20:00+09:00",
+      "views": 47,
+      "likes": 14,
+      "comments": [
+        {
+          "id": "cmt-1",
+          "author_name": "송현아",
+          "content": "저도 지난주에 세 가지 같이 시켜서 저녁 상차림으로 너무 편하게 먹었어요!",
+          "created_at": "2026-12-19T15:10:00+09:00"
+        },
+        {
+          "id": "cmt-2",
+          "author_name": "사장님",
+          "content": "맛있게 드셔주셔서 정말 감사합니다. 늘 정직한 밥상으로 보답하겠습니다!",
+          "is_admin": true,
+          "created_at": "2026-12-19T16:05:00+09:00"
+        }
+      ],
+      "created_at": "2026-12-19T13:15:00+09:00"
+    },
+    {
+      "id": "post-free-2",
+      "type": "free",
+      "title": "고추장아찌 무침 하나면 밥 한 공기 뚝딱입니다",
+      "content": "식당 옆 반찬가게에서 처음 맛보고 반했어요. 알싸하고 감칠맛이 살아있어서 고등어구이뿐만 아니라 그냥 맨밥에 먹어도 정말 맛있습니다.",
+      "author_name": "강태민",
+      "author_phone": "",
+      "is_pinned": false,
+      "reply_content": null,
+      "replied_at": null,
+      "views": 38,
+      "likes": 9,
+      "comments": [
+        {
+          "id": "cmt-3",
+          "author_name": "최유라",
+          "content": "저희 집도 고추장아찌 무침은 떨어지기 전에 꼭 쟁여두는 반찬이에요!",
+          "created_at": "2026-12-17T21:10:00+09:00"
+        }
+      ],
+      "created_at": "2026-12-17T19:40:00+09:00"
+    },
+    {
+      "id": "post-rev-1",
+      "type": "review",
+      "title": "특허 화덕의 겉바속촉 맛 그대로 집에서!",
+      "content": "노르웨이산 고등어라 살이 두툼하고 촉촉해요. 진공 포장되어 와서 간편하게 꺼내 먹기 좋습니다.",
+      "author_name": "김하은",
+      "author_phone": "",
+      "is_pinned": false,
+      "reply_content": "하은님 소중한 포토 후기 감사합니다!",
+      "replied_at": "2026-12-18T18:00:00+09:00",
+      "views": 35,
+      "likes": 18,
+      "comments": [
+        {
+          "id": "cmt-4",
+          "author_name": "이하린",
+          "content": "윤기가 정말 살아있네요! 저도 오늘 저녁용으로 바로 주문했습니다.",
+          "created_at": "2026-12-18T19:20:00+09:00"
+        }
+      ],
+      "image_url": "/images/sangango/product-mackerel.jpg",
+      "rating": 5,
+      "product_name": "화덕고등어구이 (1팩)",
+      "created_at": "2026-12-18T16:30:00+09:00"
+    },
+    {
+      "id": "post-rev-2",
+      "type": "review",
+      "title": "잘 익은 홍시로 감칠맛을 살린 총각김치!",
+      "content": "잘 익은 홍시를 갈아 넣어 담갔다고 해서 맛봤는데 인위적이지 않은 깊은 단맛과 시원한 국물이 일품이에요. 식당에서 먹던 맛 그대로입니다!",
+      "author_name": "정민호",
+      "author_phone": "",
+      "is_pinned": false,
+      "reply_content": null,
+      "replied_at": null,
+      "views": 26,
+      "likes": 12,
+      "image_url": "/images/sangango/product-chonggak.jpg",
+      "rating": 5,
+      "product_name": "홍타리 총각김치 (1kg)",
+      "created_at": "2026-12-16T10:15:00+09:00"
+    },
+    {
+      "id": "post-rev-3",
+      "type": "review",
+      "title": "입맛 돋우는 알싸한 고추장아찌 무침",
+      "content": "양념이 과하지 않고 감칠맛이 깊어서 화덕고등어구이 곁들임 반찬으로 정말 잘 어울립니다.",
+      "author_name": "박서준",
+      "author_phone": "",
+      "is_pinned": false,
+      "reply_content": null,
+      "replied_at": null,
+      "views": 21,
+      "likes": 9,
+      "image_url": "/images/sangango/product-gochu.jpg",
+      "rating": 5,
+      "product_name": "고추장아찌 무침 (1팩)",
+      "created_at": "2026-12-14T11:30:00+09:00"
+    }
+  ],
+  "dailyMetrics": [
+    {
+      "date": "2026-12-15",
+      "visitors": 63,
+      "pageViews": 145,
+      "mobile": 48,
+      "desktop": 15
+    },
+    {
+      "date": "2026-12-16",
+      "visitors": 89,
+      "pageViews": 212,
+      "mobile": 67,
+      "desktop": 22
+    },
+    {
+      "date": "2026-12-17",
+      "visitors": 114,
+      "pageViews": 276,
+      "mobile": 86,
+      "desktop": 28
+    },
+    {
+      "date": "2026-12-18",
+      "visitors": 129,
+      "pageViews": 265,
+      "mobile": 71,
+      "desktop": 58
+    },
+    {
+      "date": "2026-12-19",
+      "visitors": 102,
+      "pageViews": 230,
+      "mobile": 64,
+      "desktop": 38
+    },
+    {
+      "date": "2026-12-20",
+      "visitors": 118,
+      "pageViews": 254,
+      "mobile": 79,
+      "desktop": 39
+    },
+    {
+      "date": "2026-12-21",
+      "visitors": 135,
+      "pageViews": 288,
+      "mobile": 88,
+      "desktop": 47
+    },
+    {
+      "date": "2026-12-22",
+      "visitors": 50,
+      "pageViews": 94,
+      "mobile": 24,
+      "desktop": 26
+    }
+  ],
+  "productClicks": [
+    {
+      "productId": "prod-sgg-1",
+      "clicks": 168
+    },
+    {
+      "productId": "prod-sgg-2",
+      "clicks": 124
+    },
+    {
+      "productId": "prod-sgg-3",
+      "clicks": 90
+    }
+  ],
+  "customCoupons": []
+}

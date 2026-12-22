@@ -1,0 +1,294 @@
+{
+  "brand": {
+    "name": "산으로간고등어",
+    "logoUrl": "/images/sangango/logo.png",
+    "slogan": "귀한 것을, 누구나, 매일",
+    "philosophy": "귀하고 좋은 것의 대중화",
+    "category": "화덕 생선구이 · 반찬가게",
+    "layoutStyle": "showroom",
+    "primaryColor": "#8F271E",
+    "heroBadge": "산으로간고등어 · 산으로간고등어 반찬가게",
+    "heroTitle": "귀한 것을, 누구나, 매일\n특허 화덕에 구워낸 고등어 밥상",
+    "heroSubtitle": "노르웨이 현지에서 직접 고른 고등어를 특허받은 화덕에 겉은 바삭하고 속은 촉촉하게 구워냅니다.\n산나물을 곁들인 산골 상차림과 식당 옆 반찬가게의 손맛을 집에서도 매일 만나보세요.",
+    "heroImage": "/images/sangango/ceo-oven.jpg",
+    "ctaText": "반찬가게 메뉴 보기",
+    "productSectionBadge": "BANCHAN STORE · 온라인 판매",
+    "productSectionTitle": "산으로간고등어 반찬가게 판매 메뉴",
+    "productSectionSubtitle": "식당 옆 반찬가게에서 판매하는 인기 메뉴를 집에서도 간편하게 주문해 보세요.",
+    "navLabels": {
+      "restaurantMenu": "식당 메뉴",
+      "products": "반찬가게",
+      "usp": "브랜드 특징",
+      "about": "브랜드 철학",
+      "photoReviews": "포토리뷰",
+      "community": "단골 식탁"
+    }
+  },
+  "products": [
+    {
+      "id": "prod-sgg-1",
+      "badge": "대표 시그니처",
+      "categoryTag": "반찬가게 · 화덕구이",
+      "name": "화덕고등어구이 (1팩)",
+      "summary": "노르웨이 현지에서 직접 고른 고등어를 특허받은 화덕에 겉바속촉으로 구워냈습니다",
+      "description": "좋은 고등어를 찾아 노르웨이 현지까지 직접 다녀와 선별했습니다. 특허받은 화덕에서 구워내어 겉은 바삭하고 속은 촉촉한 산으로간고등어 대표 생선구이를 집에서도 간편하게 즐겨보세요.",
+      "originalPrice": 5900,
+      "price": 5900,
+      "imageUrl": "/images/sangango/product-mackerel.jpg",
+      "inStock": true
+    },
+    {
+      "id": "prod-sgg-2",
+      "badge": "반찬가게 베스트",
+      "categoryTag": "반찬가게 · 김치",
+      "name": "홍타리 총각김치 (1kg)",
+      "summary": "잘 익은 홍시의 자연스러운 단맛을 더해 담근, 아삭하고 시원한 산으로간고등어 반찬가게 대표 김치",
+      "description": "인위적인 단맛 대신 잘 익은 홍시를 정성껏 갈아 넣어, 텁텁함 없이 깊고 은은한 감칠맛을 살렸습니다. 아삭한 알타리무에 홍시의 달큰함과 시원한 양념이 조화롭게 배어들어 화덕고등어구이와 환상적인 궁합을 이루는 산으로간고등어 반찬가게 시그니처 김치입니다.",
+      "originalPrice": 10000,
+      "price": 10000,
+      "imageUrl": "/images/sangango/product-chonggak.jpg",
+      "inStock": true
+    },
+    {
+      "id": "prod-sgg-3",
+      "badge": "밥도둑 추천",
+      "categoryTag": "반찬가게 · 밑반찬",
+      "name": "고추장아찌 무침 (1팩)",
+      "summary": "알싸하고 감칠맛 나는 양념으로 정성껏 무쳐낸 산골 상차림 필수 반찬",
+      "description": "기름진 화덕고등어구이의 풍미를 한층 살려주는 아삭한 고추장아찌 무침입니다. 식당 옆 반찬가게에서 매일 정갈하게 무쳐내어 입맛 돋우는 집밥 밑반찬으로 사랑받고 있습니다.",
+      "originalPrice": 5900,
+      "price": 5900,
+      "imageUrl": "/images/sangango/product-gochu.jpg",
+      "inStock": true
+    }
+  ],
+  "sections": {
+    "restaurantMenu": {
+      "enabled": true,
+      "badge": "RESTAURANT MENU · 매장 식사",
+      "title": "산으로간고등어 식당 대표 메뉴",
+      "subtitle": "특허받은 화덕에서 구워낸 생선구이와 숯불 직화제육, 산나물을 곁들인 어머니의 산골 상차림으로 즐기실 수 있습니다.",
+      "notice": "아래 5종은 산으로간고등어 식당 매장 식사 메뉴이며, 집에서 드실 반찬·포장 상품은 하단 '산으로간고등어 반찬가게'에서 구매하실 수 있습니다.",
+      "items": [
+        {
+          "id": "rest-mackerel",
+          "badge": "대표",
+          "name": "고등어구이",
+          "description": "이도우 오너셰프가 노르웨이 현지에서 직접 선별, 연간 계약을 통해 독점 공급받는 최상급 고등어를 특허받은 화덕에 겉바속촉으로 구워냅니다.",
+          "price": 16000,
+          "imageUrl": "/images/sangango/menu-mackerel.jpg",
+          "isSignature": true
+        },
+        {
+          "id": "rest-atka",
+          "badge": "특허 화덕구이",
+          "name": "임연수구이",
+          "description": "산간고의 특허받은 화덕과 숙련된 조리사의 손길을 거쳐 탄생한 겉은 바삭하고 속은 촉촉한 임연수구이입니다.",
+          "price": 16000,
+          "imageUrl": "/images/sangango/menu-atka.jpg"
+        },
+        {
+          "id": "rest-samchi",
+          "badge": "어린이·어르신 추천",
+          "name": "삼치구이",
+          "description": "담백하고 촉촉한 맛의 대형 삼치를 사용하여 어린이와 어르신이 특히 좋아하시는 부드러운 생선구이입니다.",
+          "price": 17000,
+          "imageUrl": "/images/sangango/menu-samchi.jpg"
+        },
+        {
+          "id": "rest-galchi",
+          "badge": "여수 산지",
+          "name": "여수 먹갈치구이",
+          "description": "고소한 풍미의 여수 먹갈치! 산으로간고등어는 갈치의 은색 비늘을 깔끔하게 제거해 더욱 담백하고 고소하게 구워냅니다.",
+          "price": 35000,
+          "imageUrl": "/images/sangango/menu-galchi.jpg"
+        },
+        {
+          "id": "rest-jeyuk",
+          "badge": "숯불 직화",
+          "name": "직화제육",
+          "description": "숯불에 직접 구워 불맛을 제대로 살린 고추장 베이스의 숯불구이입니다. 화덕 생선구이와 함께 곁들이기 좋은 인기 메뉴입니다.",
+          "price": 17000,
+          "imageUrl": "/images/sangango/menu-jeyuk.jpg"
+        }
+      ]
+    },
+    "about": {
+      "enabled": true,
+      "badge": "BRAND STORY & PHILOSOPHY",
+      "title": "귀하고 좋은 것의 대중화,\n귀한 것을 누구나 매일 드실 수 있도록",
+      "description": "좋은 고등어를 찾기 위해 노르웨이 현지까지 직접 다녀왔습니다. 특허받은 화덕에서 겉은 바삭하고 속은 촉촉하게 구워낸 생선구이, 산나물을 곁들여 어머니가 차려주시던 고등어 밥상 그대로의 산골 상차림을 정성껏 준비합니다.\n\n식당에서 맛있게 드신 반찬을 집에서도 그대로 즐기실 수 있도록 '산으로간고등어 반찬가게'도 함께 운영하고 있습니다. 귀하고 좋은 식재료와 정성을 특별한 날만이 아닌, 누구나 매일 누릴 수 있는 밥상으로 전해드리겠습니다.",
+      "philosophy": "귀하고 좋은 것의 대중화 — 귀한 것을, 누구나, 매일",
+      "imageUrl": "/images/sangango/ceo-portrait.jpg",
+      "stats": [
+        {
+          "label": "원물 선별",
+          "value": "노르웨이 직선별"
+        },
+        {
+          "label": "조리 기술",
+          "value": "특허 화덕구이"
+        },
+        {
+          "label": "함께 운영",
+          "value": "식당 옆 반찬가게"
+        }
+      ]
+    },
+    "usp": {
+      "enabled": true,
+      "title": "산으로간고등어만의 네 가지 이야기",
+      "subtitle": "귀하고 좋은 것의 대중화 — 식당의 화덕과 반찬가게의 정성으로 매일의 밥상을 채웁니다.",
+      "items": [
+        {
+          "icon": "Compass",
+          "title": "노르웨이에서 직접 고른 고등어",
+          "desc": "좋은 고등어를 찾아 현지까지 다녀왔습니다."
+        },
+        {
+          "icon": "Flame",
+          "title": "특허받은 화덕 생선구이",
+          "desc": "겉은 바삭하고 속은 촉촉하게 구워냅니다."
+        },
+        {
+          "icon": "Utensils",
+          "title": "산나물을 곁들인 산골 상차림",
+          "desc": "어머니가 차려주시던 고등어 밥상 그대로입니다."
+        },
+        {
+          "icon": "Store",
+          "title": "식당 옆 반찬가게",
+          "desc": "식당에서 드신 반찬을 집에서도 드실 수 있습니다."
+        }
+      ]
+    },
+    "reviews": {
+      "enabled": true,
+      "title": "단골 손님들의 진짜 밥상 후기",
+      "subtitle": "식당에서 드시고 옆 반찬가게와 자사몰로 꾸준히 찾아주시는 생생한 후기입니다.",
+      "items": [
+        {
+          "id": "rev-sgg-1",
+          "author": "김*태 VIP",
+          "tag": "화덕고등어구이",
+          "rating": 5,
+          "content": "집에서 구우면 냄새나고 퍽퍽한데 특허 화덕으로 구워온 고등어는 겉은 바삭하고 속살이 촉촉해서 정말 식당 맛 그대로입니다."
+        },
+        {
+          "id": "rev-sgg-2",
+          "author": "박*영 고객님",
+          "tag": "홍타리 총각김치 (1kg)",
+          "rating": 5,
+          "content": "잘 익은 홍시가 들어가서 그런지 단맛이 자극적이지 않고 은은하게 시원해요. 아삭한 식감까지 살아있어 고등어구이랑 찰떡궁합입니다."
+        },
+        {
+          "id": "rev-sgg-3",
+          "author": "이*준 단골님",
+          "tag": "고추장아찌 무침",
+          "rating": 5,
+          "content": "짜지 않고 감칠맛 있게 알싸해서 따뜻한 밥 위에 올려 먹기 딱 좋아요. 부모님 댁에도 함께 보내드렸습니다."
+        }
+      ]
+    },
+    "photoReviews": {
+      "enabled": true,
+      "badge": "SANGANGO PHOTO REVIEW",
+      "title": "산으로간고등어 · 반찬가게 포토 리뷰",
+      "subtitle": "단골 손님들이 남겨주신 먹음직스러운 집밥 인증샷입니다.",
+      "items": [
+        {
+          "id": "prsgg-1",
+          "author": "김*태 VIP",
+          "productName": "화덕고등어구이 (1팩)",
+          "rating": 5,
+          "imageUrl": "/images/sangango/product-mackerel.jpg",
+          "content": "노르웨이산이라 살이 도톰하고 비린내가 전혀 없어요. 진공 포장이라 보관도 편하고 데워 먹기 너무 좋습니다.",
+          "likes": 42,
+          "createdAt": "2026-12-18"
+        },
+        {
+          "id": "prsgg-2",
+          "author": "최*정 단골님",
+          "productName": "홍타리 총각김치 (1kg)",
+          "rating": 5,
+          "imageUrl": "/images/sangango/product-chonggak.jpg",
+          "content": "홍시를 넣어 담갔다고 해서 궁금했는데 인위적인 단맛 없이 끝맛이 정말 깔끔하고 깊어요! 아삭아삭 시원해서 가족들이 금방 다 비웁니다.",
+          "likes": 36,
+          "createdAt": "2026-12-15"
+        },
+        {
+          "id": "prsgg-3",
+          "author": "오*민 고객님",
+          "productName": "고추장아찌 무침 (1팩)",
+          "rating": 5,
+          "imageUrl": "/images/sangango/product-gochu.jpg",
+          "content": "화덕고등어구이 한 점 먹고 고추장아찌 무침 곁들이니 느끼함 싹 잡아주는 진짜 밥도둑이에요!",
+          "likes": 31,
+          "createdAt": "2026-12-11"
+        },
+        {
+          "id": "prsgg-4",
+          "author": "정*희 단골님",
+          "productName": "화덕고등어구이 (1팩)",
+          "rating": 5,
+          "imageUrl": "/images/sangango/ceo-oven.jpg",
+          "content": "특허받은 화덕에서 직접 구워주시는 모습 보고 믿고 재구매합니다. 귀한 것을 매일 먹는 기분이에요.",
+          "likes": 48,
+          "createdAt": "2026-12-08"
+        }
+      ]
+    },
+    "community": {
+      "enabled": true,
+      "badge": "SANGANGO COMMUNITY",
+      "title": "산으로간고등어 단골 식탁 · 문의",
+      "subtitle": "반찬가게 신메뉴 소식, 맛있게 데우는 팁, 단체 주문 문의를 자유롭게 남겨주세요.",
+      "enableFreeBoard": true,
+      "enableNotice": true,
+      "enableQna": true
+    },
+    "faq": {
+      "enabled": true,
+      "title": "주문 · 반찬가게 · 보관 안내 FAQ",
+      "items": [
+        {
+          "id": "faq-sgg-1",
+          "question": "화덕고등어구이는 집에서 어떻게 데워 먹나요?",
+          "answer": "진공 포장을 개봉한 뒤 에어프라이어(180℃ 5~7분) 또는 전자레인지에 살짝 데워 드시면 특허 화덕에서 막 구워낸 겉바속촉 식감을 집에서도 그대로 느끼실 수 있습니다."
+        },
+        {
+          "id": "faq-sgg-2",
+          "question": "식당에서 먹은 반찬도 따로 구매할 수 있나요?",
+          "answer": "네! 식당 바로 옆 '산으로간고등어 반찬가게'에서 홍타리 총각김치, 고추장아찌 무침 등 인기 반찬을 직접 구매하시거나 자사몰을 통해 집으로 받아보실 수 있습니다."
+        },
+        {
+          "id": "faq-sgg-3",
+          "question": "고등어는 어떤 원물을 사용하시나요?",
+          "answer": "좋은 고등어를 찾기 위해 노르웨이 현지까지 직접 다녀와 선별한 원물만 사용합니다."
+        }
+      ]
+    }
+  },
+  "company": {
+    "companyName": "산으로간고등어 (산으로간고등어 반찬가게)",
+    "ceoName": "대표자명 입력 필요",
+    "businessNumber": "사업자등록번호 입력 필요",
+    "phone": "전화번호 입력 필요",
+    "address": "매장 주소 입력 필요",
+    "hours": "영업시간 입력 필요",
+    "instagram": "@sangango_official"
+  },
+  "geo": {
+    "entityType": "Restaurant",
+    "oneLineDefinition": "노르웨이 현지에서 직접 고른 고등어를 특허받은 화덕에 구워 산나물 상차림으로 내어드리고, 식당 옆 반찬가게로 집밥까지 잇는 산으로간고등어입니다.",
+    "targetKeywords": [
+      "산으로간고등어",
+      "산으로간고등어 반찬가게",
+      "화덕고등어구이",
+      "특허 화덕 생선구이",
+      "홍타리 총각김치",
+      "고추장아찌 무침"
+    ],
+    "ceoTitle": "대표"
+  }
+}
