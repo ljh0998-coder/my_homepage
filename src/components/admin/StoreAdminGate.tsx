@@ -23,6 +23,7 @@ export const STORE_ADMIN_LOGOUT_EVENT = 'gdr-store-admin-logout';
 interface StoreAdminAuthStatus {
   authenticated: boolean;
   needsInitialSetup: boolean;
+  superAdminEmail: string;
   isHubWorkspace: boolean;
   supabaseConnected: boolean;
   hasPassword: boolean;
@@ -46,15 +47,16 @@ export function StoreAdminGate({
   const [status, setStatus] = useState<StoreAdminAuthStatus>({
     authenticated: false,
     needsInitialSetup: false,
+    superAdminEmail: 'ljh0998@gmail.com',
     isHubWorkspace: false,
     supabaseConnected: false,
-    hasPassword: true,
+    hasPassword: false,
     hasStoreKeyFallback: false,
   });
 
-  const [loginMode, setLoginMode] = useState<'password' | 'email'>('password');
+  const [loginMode, setLoginMode] = useState<'password' | 'email'>('email');
   const [password, setPassword] = useState('');
-  const [email, setEmail] = useState('');
+  const [email, setEmail] = useState('ljh0998@gmail.com');
   const [rememberMe, setRememberMe] = useState(true);
   const [showPw, setShowPw] = useState(false);
 
@@ -69,14 +71,20 @@ export function StoreAdminGate({
         cache: 'no-store',
       });
       const data = await res.json();
+      const adminEmail =
+        typeof data?.superAdminEmail === 'string' && data.superAdminEmail.trim()
+          ? data.superAdminEmail.trim()
+          : 'ljh0998@gmail.com';
       setStatus({
         authenticated: Boolean(data?.authenticated),
         needsInitialSetup: Boolean(data?.needsInitialSetup),
+        superAdminEmail: adminEmail,
         isHubWorkspace: Boolean(data?.isHubWorkspace),
         supabaseConnected: Boolean(data?.supabaseConnected),
-        hasPassword: data?.hasPassword !== false,
+        hasPassword: data?.hasPassword === true,
         hasStoreKeyFallback: Boolean(data?.hasStoreKeyFallback),
       });
+      setEmail((prev) => prev || adminEmail);
     } catch {
       setStatus((prev) => ({ ...prev, authenticated: false }));
     } finally {
@@ -275,8 +283,23 @@ export function StoreAdminGate({
             </form>
           ) : (
             <form onSubmit={handleLogin} className="space-y-4">
-              {status.supabaseConnected && (
+              {(status.hasPassword || status.hasStoreKeyFallback) && (
                 <div className="grid grid-cols-2 gap-1.5 rounded-xl bg-slate-100 p-1">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setLoginMode('email');
+                      setError('');
+                    }}
+                    className={`flex items-center justify-center gap-1.5 rounded-lg py-2 text-xs font-extrabold transition ${
+                      loginMode === 'email'
+                        ? 'bg-white text-slate-900 shadow-xs'
+                        : 'text-slate-500 hover:text-slate-800'
+                    }`}
+                  >
+                    <Mail className="h-3.5 w-3.5" />
+                    최고관리자 이메일
+                  </button>
                   <button
                     type="button"
                     onClick={() => {
@@ -292,35 +315,20 @@ export function StoreAdminGate({
                     <KeyRound className="h-3.5 w-3.5" />
                     관리자 비밀번호
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setLoginMode('email');
-                      setError('');
-                    }}
-                    className={`flex items-center justify-center gap-1.5 rounded-lg py-2 text-xs font-extrabold transition ${
-                      loginMode === 'email'
-                        ? 'bg-white text-slate-900 shadow-xs'
-                        : 'text-slate-500 hover:text-slate-800'
-                    }`}
-                  >
-                    <Mail className="h-3.5 w-3.5" />
-                    운영자 계정(이메일)
-                  </button>
                 </div>
               )}
 
               {loginMode === 'email' && (
                 <div>
                   <label className="mb-1.5 block text-xs font-extrabold text-slate-700">
-                    운영자 이메일
+                    최고관리자 이메일
                   </label>
                   <input
                     type="email"
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="owner@example.com"
+                    placeholder={status.superAdminEmail}
                     className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-slate-900 focus:outline-none"
                   />
                 </div>
@@ -384,6 +392,17 @@ export function StoreAdminGate({
               >
                 {busy ? '인증 확인 중...' : '스토어 관리자실 입장'}
               </button>
+
+              {loginMode === 'email' && !status.isHubWorkspace && (
+                <div className="rounded-xl border border-amber-200/80 bg-amber-50/70 p-3 text-[11px] leading-relaxed text-amber-900">
+                  최고관리자(<strong>{status.superAdminEmail}</strong>) 전용 공간입니다. 아직
+                  계정을 만들지 않으셨다면{' '}
+                  <Link href="/" className="font-bold underline hover:text-amber-950">
+                    쇼핑몰 홈
+                  </Link>
+                  에서 해당 이메일로 회원가입 후 바로 입장하실 수 있습니다.
+                </div>
+              )}
 
               {status.isHubWorkspace && (
                 <Link

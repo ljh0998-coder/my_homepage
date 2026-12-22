@@ -100,6 +100,7 @@ export default function StorefrontStudio({
   const [myPageModalOpen, setMyPageModalOpen] = useState<boolean>(false);
   const [myPageInitialView, setMyPageInitialView] = useState<'login' | 'forgot' | 'benefits' | 'password'>('login');
   const [customerSession, setCustomerSession] = useState<CustomerProfile | null>(null);
+  const [isSuperAdmin, setIsSuperAdmin] = useState<boolean>(false);
   const [openFaqId, setOpenFaqId] = useState<string | null>(
     initialConfig.sections.faq.items[0]?.id || null
   );
@@ -110,6 +111,9 @@ export default function StorefrontStudio({
       .then((d) => {
         if (d?.authenticated && d?.customer) {
           setCustomerSession(d.customer as CustomerProfile);
+          setIsSuperAdmin(Boolean(d?.isSuperAdmin));
+        } else {
+          setIsSuperAdmin(false);
         }
       })
       .catch(() => {});
@@ -138,6 +142,7 @@ export default function StorefrontStudio({
       });
     } catch {}
     setCustomerSession(null);
+    setIsSuperAdmin(false);
     setCartToast(ui.logoutToast);
     setTimeout(() => setCartToast(null), 2500);
   };
@@ -189,6 +194,16 @@ export default function StorefrontStudio({
     if (customerSession) {
       return (
         <>
+          {isSuperAdmin && (
+            <Link
+              href="/admin01"
+              className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap px-3 py-1.5 text-xs font-bold text-white shadow-2xs transition hover:opacity-95 ${shapeCls}`}
+              style={{ backgroundColor: primary }}
+            >
+              <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
+              <span>{locale === 'en' ? 'Admin' : '관리자실'}</span>
+            </Link>
+          )}
           <button
             type="button"
             onClick={() => {
@@ -3398,7 +3413,12 @@ export default function StorefrontStudio({
           onClose={() => setRegisterModalOpen(false)}
           brandName={config.brand.name}
           primaryColor={primary}
-          onSuccessCustomer={(cust) => setCustomerSession(cust)}
+          onSuccessCustomer={(cust) => {
+            setCustomerSession(cust);
+            setIsSuperAdmin(
+              Boolean(cust?.email && cust.email.trim().toLowerCase() === 'ljh0998@gmail.com')
+            );
+          }}
           onSwitchToLogin={() => {
             setRegisterModalOpen(false);
             setMyPageInitialView('login');
@@ -3415,7 +3435,12 @@ export default function StorefrontStudio({
           brandName={config.brand.name}
           primaryColor={primary}
           initialView={myPageInitialView}
-          onCustomerChange={(cust) => setCustomerSession(cust)}
+          onCustomerChange={(cust) => {
+            setCustomerSession(cust);
+            setIsSuperAdmin(
+              Boolean(cust?.email && cust.email.trim().toLowerCase() === 'ljh0998@gmail.com')
+            );
+          }}
           onSwitchToRegister={() => {
             setMyPageModalOpen(false);
             setRegisterModalOpen(true);

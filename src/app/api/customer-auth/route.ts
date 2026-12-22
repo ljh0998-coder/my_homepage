@@ -20,6 +20,11 @@ import {
   stripSensitiveCustomerFields,
   updateCustomerProfile,
 } from '@/lib/data-engine';
+import {
+  isSuperAdminEmail,
+  STORE_ADMIN_LOCKED_COOKIE,
+  STORE_ADMIN_SESSION_COOKIE,
+} from '@/lib/store-admin-auth';
 
 export async function GET(request: Request) {
   try {
@@ -50,6 +55,7 @@ export async function GET(request: Request) {
 
     return NextResponse.json({
       authenticated: true,
+      isSuperAdmin: isSuperAdminEmail(customer.email),
       customer,
       couponDetails,
       orders,
@@ -71,6 +77,13 @@ export async function POST(request: Request) {
         ...getCustomerSessionCookieOptions(),
         maxAge: 0,
       });
+      res.cookies.set(STORE_ADMIN_SESSION_COOKIE, '', {
+        httpOnly: true,
+        sameSite: 'lax',
+        path: '/',
+        maxAge: 0,
+        secure: process.env.NODE_ENV === 'production',
+      });
       return res;
     }
 
@@ -90,13 +103,18 @@ export async function POST(request: Request) {
         return NextResponse.json({ error: resData.error }, { status: resData.status });
       }
 
+      const isSuperAdmin = isSuperAdminEmail(resData.customer.email);
       const res = NextResponse.json({
         ok: true,
+        isSuperAdmin,
         customer: resData.customer,
         mode: resData.mode,
         message: resData.message,
       });
       res.cookies.set(CUSTOMER_SESSION_COOKIE, resData.token, getCustomerSessionCookieOptions());
+      if (isSuperAdmin) {
+        res.cookies.set(STORE_ADMIN_LOCKED_COOKIE, '', { path: '/', maxAge: 0 });
+      }
       return res;
     }
 
@@ -111,8 +129,10 @@ export async function POST(request: Request) {
         return NextResponse.json({ error: resData.error }, { status: resData.status });
       }
 
+      const isSuperAdmin = isSuperAdminEmail(resData.customer.email);
       const res = NextResponse.json({
         ok: true,
+        isSuperAdmin,
         customer: resData.customer,
         message: `${resData.customer.name}님 환영합니다!`,
       });
@@ -121,6 +141,9 @@ export async function POST(request: Request) {
         resData.token,
         getCustomerSessionCookieOptions(rememberMe)
       );
+      if (isSuperAdmin) {
+        res.cookies.set(STORE_ADMIN_LOCKED_COOKIE, '', { path: '/', maxAge: 0 });
+      }
       return res;
     }
 

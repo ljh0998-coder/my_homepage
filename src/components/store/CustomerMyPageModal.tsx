@@ -738,7 +738,8 @@ export default function CustomerMyPageModal({
                 <button
                   type="submit"
                   disabled={profileBusy}
-                  className="w-full py-3 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold disabled:opacity-50 transition-colors cursor-pointer"
+                  className="w-full py-3 rounded-lg hover:opacity-95 text-white text-sm font-bold disabled:opacity-50 transition-colors cursor-pointer"
+                  style={{ backgroundColor: primaryColor }}
                 >
                   {profileBusy ? '저장 중...' : '회원정보 저장'}
                 </button>
@@ -847,7 +848,8 @@ export default function CustomerMyPageModal({
               <button
                 type="submit"
                 disabled={authBusy}
-                className="w-full flex justify-center items-center gap-2 py-3 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors disabled:opacity-50 cursor-pointer"
+                className="w-full flex justify-center items-center gap-2 py-3 px-4 border border-transparent text-sm font-medium rounded-md text-white hover:opacity-95 focus:outline-none focus:ring-2 focus:ring-offset-2 transition-colors disabled:opacity-50 cursor-pointer"
+                style={{ backgroundColor: primaryColor }}
               >
                 {authBusy ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
                 로그인

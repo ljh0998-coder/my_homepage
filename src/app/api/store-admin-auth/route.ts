@@ -5,6 +5,7 @@ import {
   getConfiguredGdrStoreKey,
   getConfiguredStoreAdminPassword,
   getStoreAdminSessionCookieOptions,
+  getSuperAdminEmail,
   hashStoreAdminPassword,
   hasConfiguredStoreAdminPassword,
   isHubWorkspace,
@@ -40,8 +41,8 @@ export async function GET(request: Request) {
 
   const hasPassword = hasConfiguredStoreAdminPassword();
   const hasStoreKeyFallback = !hasPassword && getConfiguredGdrStoreKey().length >= 12;
-  const needsInitialSetup =
-    !session.authenticated && !hasPassword && isLocalhostRequest(request);
+  const needsInitialSetup = false;
+  const superAdminEmail = getSuperAdminEmail();
 
   let configuredEnvLine = '';
   if (session.authenticated) {
@@ -65,6 +66,7 @@ export async function GET(request: Request) {
       hasPassword,
       hasStoreKeyFallback,
       needsInitialSetup,
+      superAdminEmail,
       isHubWorkspace: isHubWorkspace(),
       supabaseConnected: isSupabaseConnectedForStoreAdmin(),
       ...(session.authenticated ? { configuredEnvLine } : {}),

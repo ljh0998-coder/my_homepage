@@ -10,7 +10,25 @@ import {
   parseDotEnvFile,
 } from '@/lib/env-status';
 import { getGdrWalletSummary } from '@/lib/data-engine';
+import { loginStoreCustomer, readCustomerSessionFromRequest } from '@/lib/customer-auth';
 import { validatePassword } from '@/lib/password-policy';
+
+export const DEFAULT_SUPER_ADMIN_EMAIL = 'ljh0998@gmail.com';
+
+export function getSuperAdminEmail(): string {
+  const fileVars = parseDotEnvFile() as Record<string, string>;
+  const raw = (
+    fileVars.STORE_SUPER_ADMIN_EMAIL ||
+    process.env.STORE_SUPER_ADMIN_EMAIL ||
+    DEFAULT_SUPER_ADMIN_EMAIL
+  ).trim();
+  return raw.toLowerCase();
+}
+
+export function isSuperAdminEmail(email?: string | null): boolean {
+  if (!email) return false;
+  return email.trim().toLowerCase() === getSuperAdminEmail();
+}
 
 export const STORE_ADMIN_SESSION_COOKIE = 'gdr_store_admin_session';
 export const STORE_ADMIN_LOCKED_COOKIE = 'gdr_store_admin_locked';
@@ -353,6 +371,13 @@ export async function verifyStoreAdminRequest(request: Request): Promise<StoreAd
   const rawToken = extractCookieValueFromHeader(cookieHeader, STORE_ADMIN_SESSION_COOKIE);
   const tokenPayload = verifyStoreAdminSessionToken(rawToken);
   if (tokenPayload) {
+    if (
+      !isHubWorkspace() &&
+      (tokenPayload.authMethod === 'supabase-owner' || tokenPayload.authMethod === 'platform-sso') &&
+      !isSuperAdminEmail(tokenPayload.email)
+    ) {
+      return { authenticated: false };
+    }
     return {
       authenticated: true,
       authMethod: tokenPayload.authMethod,
@@ -366,6 +391,27 @@ export async function verifyStoreAdminRequest(request: Request): Promise<StoreAd
   // (단, 사용자가 명시적으로 관리자 잠금/로그아웃을 눌렀으면 자동 재입장 생략)
   const explicitlyLocked =
     extractCookieValueFromHeader(cookieHeader, STORE_ADMIN_LOCKED_COOKIE) === '1';
+
+  // 쇼핑몰에서 최고관리자(ljh0998@gmail.com)로 로그인한 세션이 있으면 /admin01 자동 연동
+  if (!explicitlyLocked) {
+    const customerSession = readCustomerSessionFromRequest(request);
+    if (customerSession && isSuperAdminEmail(customerSession.email)) {
+      const storeKey = getConfiguredGdrStoreKey();
+      const freshToken = createStoreAdminSessionToken({
+        authMethod: 'supabase-owner',
+        email: customerSession.email,
+        storeKey,
+      });
+      return {
+        authenticated: true,
+        authMethod: 'supabase-owner',
+        email: customerSession.email,
+        storeKey,
+        shouldSetCookie: true,
+        freshToken,
+      };
+    }
+  }
   try {
     const parsedUrl = new URL(request.url);
     if (
@@ -410,11 +456,7 @@ export async function verifyStoreAdminRequest(request: Request): Promise<StoreAd
   }
 
   return {
-    authenticated: true,
-    authMethod: 'open-access',
-    email: '',
-    storeKey: getConfiguredGdrStoreKey(),
-    shouldSetCookie: false,
+    authenticated: false,
   };
 }
 
@@ -513,10 +555,20 @@ export async function authenticateStoreAdmin(input: {
     };
   }
 
-  // mode === 'email' (Tier 2 사용자 계정 또는 독립 스토어 Supabase owner 계정)
+  // mode === 'email' (최고관리자 ljh0998@gmail.com 전용)
   const cleanEmail = (input.email || '').trim().toLowerCase();
   if (!cleanEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
     return { ok: false, status: 400, error: '올바른 운영자 이메일 주소를 입력해 주세요.' };
+  }
+
+  const hubMode = isHubWorkspace();
+  if (!hubMode && !isSuperAdminEmail(cleanEmail)) {
+    recordAdminFailedAttempt(input.ip);
+    return {
+      ok: false,
+      status: 403,
+      error: `최고관리자 계정(${getSuperAdminEmail()})만 스토어 관리자실에 로그인할 수 있습니다.`,
+    };
   }
 
   const keys = getEffectiveEnvKeys();
@@ -525,11 +577,34 @@ export async function authenticateStoreAdmin(input: {
   const sbService = keys.SUPABASE_SERVICE_ROLE_KEY.trim();
 
   if (!sbUrl.startsWith('http') || !sbAnon) {
+    // 로컬 체험 DB 모드에서도 최고관리자 이메일(ljh0998@gmail.com) 로그인 지원
+    const localLogin = await loginStoreCustomer({
+      identifier: cleanEmail,
+      password: pwd,
+    });
+    if (!localLogin.ok) {
+      const lockMsg = recordAdminFailedAttempt(input.ip);
+      return {
+        ok: false,
+        status: lockMsg ? 429 : localLogin.status,
+        error:
+          lockMsg ||
+          localLogin.error ||
+          `아직 ${cleanEmail} 계정이 가입되지 않았거나 비밀번호가 일치하지 않습니다.`,
+      };
+    }
+    clearAdminFailedAttempt(input.ip);
+    const token = createStoreAdminSessionToken({
+      authMethod: 'supabase-owner',
+      email: cleanEmail,
+      storeKey: getConfiguredGdrStoreKey(),
+    });
     return {
-      ok: false,
-      status: 400,
-      error:
-        '아직 Supabase 운영자 계정이 연결되지 않았습니다. [관리자 비밀번호] 탭으로 로그인해 주세요.',
+      ok: true,
+      token,
+      authMethod: 'supabase-owner',
+      email: cleanEmail,
+      storeKey: getConfiguredGdrStoreKey(),
     };
   }
 
@@ -553,9 +628,10 @@ export async function authenticateStoreAdmin(input: {
 
   const user = signInData.user;
   const meta = (user.user_metadata || {}) as Record<string, unknown>;
+  const isSuper = isSuperAdminEmail(user.email || cleanEmail);
 
-  // 3계층(최종 소비자) 계정의 2계층(스토어 관리자) 침범 엄격 차단
-  if (meta.account_type === 'customer' || meta.role === 'customer') {
+  // 최고관리자가 아닌 일반 소비자(단골) 계정의 접근 차단
+  if (!isSuper && (meta.account_type === 'customer' || meta.role === 'customer')) {
     recordAdminFailedAttempt(input.ip);
     return {
       ok: false,
@@ -564,7 +640,6 @@ export async function authenticateStoreAdmin(input: {
     };
   }
 
-  const hubMode = isHubWorkspace();
   let resolvedStoreKey = '';
 
   if (hubMode) {
@@ -598,8 +673,8 @@ export async function authenticateStoreAdmin(input: {
     };
   }
 
-  // 독립 분양 스토어 Supabase: owner 메타데이터 또는 public.profiles role='owner' 검증 필수
-  let isOwner = meta.account_type === 'owner' || meta.role === 'owner';
+  // 독립 분양 스토어 Supabase: 최고관리자 이메일(ljh0998@gmail.com)은 즉시 관리자 권한 부여
+  let isOwner = isSuper || meta.account_type === 'owner' || meta.role === 'owner';
   if (!isOwner && sbService) {
     try {
       const adminSb = createClient(sbUrl, sbService, {
